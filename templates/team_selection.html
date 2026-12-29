@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}
+Team Selection | CricketMind AI
+{% endblock %}
+
+{% block content %}
+
+<section class="selection-container">
+
+    <h1>Select Your Teams</h1>
+
+    <p>
+        Choose your team and your AI opponent.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('select_team') }}">
+
+        <div class="team-selection-grid">
+
+            <div class="team-selection-card">
+
+                <h2>Your Team</h2>
+
+                <div class="team-grid">
+
+                    {% for team in teams %}
+
+                        <label class="team-option team-{{ team }}">
+
+                            <input type="radio"
+                                   name="my_team"
+                                   value="{{ team }}"
+                                   required>
+
+                            <span class="team-badge">
+                                {{ team }}
+                            </span>
+
+                            <strong>
+                                {{ team }}
+                            </strong>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <div class="team-selection-card">
+
+                <h2>Opponent Team</h2>
+
+                <div class="team-grid">
+
+                    {% for team in teams %}
+
+                        <label class="team-option team-{{ team }}">
+
+                            <input type="radio"
+                                   name="opponent"
+                                   value="{{ team }}"
+                                   required>
+
+                            <span class="team-badge">
+                                {{ team }}
+                            </span>
+
+                            <strong>
+                                {{ team }}
+                            </strong>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+
+            Continue to Stadium Selection
+
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

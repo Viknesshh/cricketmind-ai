@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Innings | CricketMind AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:linear-gradient(135deg,#08090d,var(--team-soft,#25101866),#08090d);color:white;font-family:Arial,sans-serif}
+.container{max-width:1200px;margin:auto}
+h1,h2{color:#f5c542}
+.card{background:#17171e;border:1px solid #39313a;padding:20px;border-radius:14px;margin:18px 0}
+.score{text-align:center;background:linear-gradient(120deg,var(--team,#87091e),#211016);padding:25px;border-radius:15px}
+.big{font-size:48px;font-weight:bold}
+.stats{display:flex;justify-content:center;gap:25px;flex-wrap:wrap}
+button,.btn{padding:11px 16px;border:0;border-radius:8px;background:var(--team,#b30b25);color:white;font-weight:bold;cursor:pointer;text-decoration:none;margin:4px}
+button:hover,.btn:hover{background:#e21a39}
+.gold{background:#d3a72d;color:#111}
+select{padding:11px;background:#292932;color:white;border:1px solid #555;border-radius:8px;min-width:200px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #393943}
+th{color:#f5c542}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.ball{display:inline-block;background:#292932;border:1px solid #51434a;padding:8px 12px;border-radius:7px;margin:4px}
+.flash{background:#49351c;padding:12px;border-radius:8px;margin:10px 0}
+.muted{color:#aaa}
+.team-crest{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:2px solid #f5c542;background:var(--crest,#b30b25);color:#fff;font-weight:900;font-size:13px;letter-spacing:.5px;box-shadow:0 0 12px #0008;vertical-align:middle;margin:0 7px}.team-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ai-pick{border:1px solid #d3a72d;background:linear-gradient(135deg,#292318,#17171e);border-radius:12px;padding:16px;margin:12px 0}.ai-pick h3{color:#f5c542;margin:0 0 8px}.ai-stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.ai-stats span{background:#111119;border:1px solid #4a4140;padding:8px 11px;border-radius:8px}
+
+.bowler-panel{grid-column:1/-1;padding:15px;border:1px solid #ffffff16;border-radius:12px;background:#111119}
+.bowler-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:18px}
+.bowler-line strong{font-size:14px;color:#aaa}
+.over-balls{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.delivery{width:35px;height:35px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#c5c8ce;background:#30323a;border:1px solid #42444c}
+.delivery.dot{background:#29362e;color:#a8c2ad;border-color:#3b5041}
+.delivery.four{background:#26384c;color:#a9c4e4;border-color:#3b5370}
+.delivery.six{background:#294238;color:#a9cbb3;border-color:#3b5b47}
+.delivery.wicket{background:#482e34;color:#e0a5ae;border-color:#63434b}
+.delivery.noball{background:#3c3049;color:#c6addb;border-color:#554463}
+.delivery.wide{background:#4b3c2c;color:#d9bd96;border-color:#62503b}
+
+body.theme-CSK{--team:#F6D21A;--team-soft:#F6D21A66} .team-crest.theme-CSK{--crest:#F6D21A}
+body.theme-DC{--team:#17458F;--team-soft:#17458F66} .team-crest.theme-DC{--crest:#17458F}
+body.theme-GT{--team:#123B50;--team-soft:#123B5066} .team-crest.theme-GT{--crest:#123B50}
+body.theme-KKR{--team:#572B83;--team-soft:#572B8366} .team-crest.theme-KKR{--crest:#572B83}
+body.theme-LSG{--team:#38A9DB;--team-soft:#38A9DB66} .team-crest.theme-LSG{--crest:#38A9DB}
+body.theme-MI{--team:#1746A2;--team-soft:#1746A266} .team-crest.theme-MI{--crest:#1746A2}
+body.theme-PBKS{--team:#D71920;--team-soft:#D7192066} .team-crest.theme-PBKS{--crest:#D71920}
+body.theme-RR{--team:#E84393;--team-soft:#E8439366} .team-crest.theme-RR{--crest:#E84393}
+body.theme-RCB{--team:#B30B25;--team-soft:#B30B2566} .team-crest.theme-RCB{--crest:#B30B25}
+body.theme-SRH{--team:#E65B25;--team-soft:#E65B2566} .team-crest.theme-SRH{--crest:#E65B25}
+</style>
+</head>
+<body class="theme-{{ batting_team }}">
+<div class="container">
+<h1>🏏 CRICKETMIND AI — FIRST INNINGS</h1>
+
+{% with messages = get_flashed_messages() %}
+{% for message in messages %}
+<div class="flash">{{ message }}</div>
+{% endfor %}
+{% endwith %}
+
+<div class="score">
+<div class="team-line" style="justify-content:center"><span class="team-crest theme-{{ batting_team }}">{{ batting_team }}</span><strong>{{ batting_team }} Batting</strong><span class="team-crest theme-{{ bowling_team }}">{{ bowling_team }}</span></div>
+<div class="big">{{ innings.runs }}/{{ innings.wickets }}</div>
+<div class="stats">
+<span>Overs: {{ overs }} / 20</span>
+<span>Run Rate: {{ run_rate }}</span>
+<span>Projected: {{ projected }}</span>
+</div>
+<p>{{ innings.message }}</p>
+</div>
+
+<div class="card">
+<h2>Match Information</h2>
+<div class="grid">
+<div class="team-line"><span class="team-crest theme-{{ batting_team }}">{{ batting_team }}</span><strong>Batting:</strong> {{ batting_team }}</div>
+<div class="team-line"><span class="team-crest theme-{{ bowling_team }}">{{ bowling_team }}</span><strong>Bowling:</strong> {{ bowling_team }}</div>
+<div><strong>Striker:</strong> {{ striker or '-' }}{% if striker %} {{ innings.batting_stats[striker].runs }} ({{ innings.batting_stats[striker].balls }}){% endif %}</div>
+<div><strong>Non-striker:</strong> {{ non_striker or '-' }}{% if non_striker %} {{ innings.batting_stats[non_striker].runs }} ({{ innings.batting_stats[non_striker].balls }}){% endif %}</div>
+<div class="bowler-panel">
+{% set bowler_data = innings.bowling_stats.get(current_bowler) if current_bowler else none %}
+<div class="bowler-line">
+<strong>Current Bowler:</strong>
+<span>{{ current_bowler or 'Not selected' }}</span>
+{% if bowler_data %}
+<span>{{ bowler_data.wickets }}-{{ bowler_data.runs }} ({{ bowler_data.balls // 6 }}.{{ bowler_data.balls % 6 }})</span>
+{% endif %}
+</div>
+<div class="over-balls">
+{% for ball in innings.ball_history if current_bowler and ball.bowler == current_bowler and ball.over == (innings.legal_balls // 6 + 1) %}
+{% set outcome = ball.outcome|string|upper %}
+{% if outcome == '0' %}
+<span class="delivery dot" title="Dot ball">🌳</span>
+{% elif outcome == '4' %}
+<span class="delivery four" title="Four">4</span>
+{% elif outcome == '6' %}
+<span class="delivery six" title="Six">6</span>
+{% elif outcome == 'W' %}
+<span class="delivery wicket" title="Wicket">W</span>
+{% elif outcome.startswith('NB') %}
+<span class="delivery noball" title="No ball">{{ outcome }}</span>
+{% elif outcome.startswith('WD') %}
+<span class="delivery wide" title="Wide">{{ outcome }}</span>
+{% else %}
+<span class="delivery" title="Runs">{{ outcome }}</span>
+{% endif %}
+{% else %}
+<span class="muted">—</span>
+{% endfor %}
+</div>
+</div>
+</div>
+</div>
+
+{% if innings.finished %}
+<div class="card">
+<h2>Innings Completed</h2>
+<p>{{ batting_team }} scored {{ innings.runs }}/{{ innings.wickets }} in {{ overs }} overs.</p>
+<form method="GET" action="{{ url_for('impact_player') }}">
+<button class="gold" type="submit">Continue to Impact Player →</button>
+</form>
+</div>
+{% else %}
+
+{% if innings.pending_batter and user_is_batting %}
+<div class="card">
+<h2>Choose Next Batter</h2>
+<form method="POST" action="{{ url_for('choose_batter') }}">
+<select name="batter" required>
+<option value="">Select batter</option>
+{% for player in batter_options %}
+<option value="{{ player }}">{{ player }}</option>
+{% endfor %}
+</select>
+<button type="submit">Send Batter</button>
+</form>
+</div>
+{% endif %}
+
+{% if user_is_bowling and not current_bowler %}
+<div class="card">
+<h2>🤖 AI Bowler Recommendation</h2>
+{% if recommended_bowler %}
+<div class="ai-pick">
+<h3>Recommended: {{ recommended_bowler }}</h3>
+<p class="muted">{{ recommendation_reason }}</p>
+{% if recommended_bowler_stats %}
+<div class="ai-stats">
+<span>Overs: {{ recommended_bowler_stats.overs }}</span>
+<span>Runs: {{ recommended_bowler_stats.runs }}</span>
+<span>Wickets: {{ recommended_bowler_stats.wickets }}</span>
+<span>Economy: {{ recommended_bowler_stats.economy }}</span>
+<span>Overs left: {{ recommended_bowler_stats.remaining_overs }}</span>
+</div>
+{% endif %}
+<form method="POST" action="{{ url_for('choose_bowler') }}">
+<input type="hidden" name="bowler" value="{{ recommended_bowler }}">
+<button class="gold" type="submit">Use AI Recommended Bowler</button>
+</form>
+</div>
+{% else %}<p class="muted">{{ recommendation_reason }}</p>{% endif %}
+</div>
+<div class="card">
+<h2>Choose Your Bowler</h2>
+<p class="muted">Maximum 4 overs per bowler. Previous over bowler cannot bowl this over.</p>
+<form method="POST" action="{{ url_for('choose_bowler') }}">
+<select name="bowler" required>
+<option value="">Select bowler</option>
+{% for player in bowling_options %}
+<option value="{{ player }}">{{ player }} — {{ innings.bowling_stats[player].balls // 6 }} overs</option>
+{% endfor %}
+</select>
+<button type="submit">Confirm Bowler</button>
+</form>
+</div>
+{% endif %}
+
+<div class="card">
+<h2>Ball-by-Ball Mode</h2>
+<p>Each click simulates exactly one delivery. The AI decides the result.</p>
+{% if not innings.pending_batter and (not user_is_bowling or current_bowler) %}
+<form method="POST" action="{{ url_for('play_ball') }}">
+<button type="submit" class="gold">🏏 Update Next Ball</button>
+</form>
+{% else %}
+<p class="muted">Choose the next batter or bowler to continue ball-by-ball.</p>
+{% endif %}
+</div>
+
+<div class="card">
+<h2>⚡ Quick Over Simulation</h2>
+<p>Simulates the next available over. Overs must be played in order.</p>
+<div class="grid">
+{% for over in range(1,21) %}
+<div>
+<form method="POST" action="{{ url_for('simulate_over', over_number=over) }}">
+<button type="submit"
+{% if innings.pending_batter or over <= innings.legal_balls // 6 or over > innings.legal_balls // 6 + 1 %}disabled style="opacity:.35;cursor:not-allowed"{% endif %}>
+Over {{ over }}
+</button>
+</form>
+</div>
+{% endfor %}
+</div>
+<form method="POST" action="{{ url_for('simulate_full_innings') }}">
+<button type="submit" class="gold" {% if innings.pending_batter %}disabled style="opacity:.45;cursor:not-allowed"{% endif %}>⏩ Simulate Full 20 Overs</button>
+</form>
+</div>
+{% endif %}
+
+<div class="card">
+<h2>Over-by-Over Summary</h2>
+{% if innings.over_history %}
+<table>
+<tr><th>Over</th><th>Bowler</th><th>Runs</th><th>Wickets</th><th>Total</th></tr>
+{% for over in innings.over_history %}
+<tr>
+<td>{{ over.over }}</td>
+<td>{{ over.bowler }}</td>
+<td>{{ over.runs }}</td>
+<td>{{ over.wickets }}</td>
+<td>{{ over.score }}/{{ over.total_wickets }}</td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<p class="muted">No completed overs yet.</p>
+{% endif %}
+</div>
+
+<div class="card">
+<h2>Ball History</h2>
+{% if innings.ball_history %}
+{% for ball in innings.ball_history %}
+<span class="ball">
+{{ ball.over }}.{{ ball.ball }} —
+{% if ball.outcome == 'W' %}WICKET
+{% elif ball.outcome == 'WD' %}WIDE
+{% elif ball.outcome == 'NB' %}NO BALL
+{% else %}{{ ball.outcome }}
+{% endif %}
+</span>
+{% endfor %}
+{% else %}
+<p class="muted">No deliveries yet.</p>
+{% endif %}
+</div>
+
+<div class="card">
+<h2>Batting Scorecard</h2>
+<table>
+<tr><th>Batter</th><th>Runs</th><th>Balls</th><th>4s</th><th>6s</th><th>SR</th><th>Status</th></tr>
+{% for row in batting_rows %}
+<tr>
+<td>{{ row.name }}</td>
+<td>{{ row.runs }}</td>
+<td>{{ row.balls }}</td>
+<td>{{ row.fours }}</td>
+<td>{{ row.sixes }}</td>
+<td>{{ row.strike_rate }}</td>
+<td>{{ row.dismissal }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<div class="card">
+<h2>Bowling Scorecard</h2>
+<table>
+<tr><th>Bowler</th><th>Overs</th><th>Runs</th><th>Wickets</th><th>Economy</th></tr>
+{% for row in bowling_rows if row.overs|float > 0 or row.name in (innings.ball_history|default([])|map(attribute='bowler')|list) %}
+<tr>
+<td>{{ row.name }}</td>
+<td>{{ row.overs }}</td>
+<td>{{ row.runs }}</td>
+<td>{{ row.wickets }}</td>
+<td>{{ row.economy }}</td>
+</tr>
+{% else %}
+<tr><td colspan="5">No bowlers have bowled yet.</td></tr>
+{% endfor %}
+</table>
+</div>
+
+<a class="btn" href="{{ url_for('reset') }}">Reset Match</a>
+</div>
+{% if selected_stadium %}<div style="text-align:center;padding:12px">Stadium: {{ selected_stadium[0] }} · {{ selected_stadium[1] }} · {{ selected_stadium[2] }}</div>{% endif %}
+<script src="{{ url_for('static', filename='team-logos.js') }}"></script>
+</body>
+</html>
+
+

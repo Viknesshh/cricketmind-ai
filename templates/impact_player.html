@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Impact Player | CricketMind AI</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    --primary: #b30b25;
+    --secondary: #142952;
+    --accent: #f5c542;
+
+    min-height: 100vh;
+    padding: 25px 15px;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            var(--primary),
+            transparent 55%
+        ),
+        linear-gradient(
+            160deg,
+            #080b13,
+            var(--secondary),
+            #080b13
+        );
+
+    background-attachment: fixed;
+}
+
+/* IPL TEAM THEMES */
+
+body:has(.RCB) {
+    --primary: #b30b25;
+    --secondary: #10234b;
+    --accent: #f5c542;
+}
+
+body:has(.CSK) {
+    --primary: #b99b10;
+    --secondary: #173c80;
+    --accent: #ffe354;
+}
+
+body:has(.MI) {
+    --primary: #1769b0;
+    --secondary: #102c64;
+    --accent: #e6bd59;
+}
+
+body:has(.KKR) {
+    --primary: #643399;
+    --secondary: #261444;
+    --accent: #d8b75d;
+}
+
+body:has(.SRH) {
+    --primary: #dc6428;
+    --secondary: #24242b;
+    --accent: #ffac50;
+}
+
+body:has(.RR) {
+    --primary: #c43e86;
+    --secondary: #243a80;
+    --accent: #ff91c6;
+}
+
+body:has(.DC) {
+    --primary: #205eb5;
+    --secondary: #143675;
+    --accent: #ef5966;
+}
+
+body:has(.PBKS) {
+    --primary: #c52d39;
+    --secondary: #333c50;
+    --accent: #e8d8b1;
+}
+
+body:has(.GT) {
+    --primary: #24435f;
+    --secondary: #12223b;
+    --accent: #d2b875;
+}
+
+body:has(.LSG) {
+    --primary: #258fbd;
+    --secondary: #174879;
+    --accent: #77dcff;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.brand {
+    text-align: center;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 35px 15px 25px;
+    border-radius: 20px;
+    border: 1px solid var(--accent);
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #0000 0 48px,
+            #ffffff08 49px 50px
+        ),
+        linear-gradient(
+            180deg,
+            #08131d,
+            #142a39 55%,
+            #17482e 56%,
+            #0b2418
+        );
+
+    box-shadow: 0 15px 35px #0005;
+}
+
+.floodlights {
+    position: absolute;
+    top: 12px;
+    left: 6%;
+    right: 6%;
+    display: flex;
+    justify-content: space-between;
+    color: #fff2b0;
+    font-size: 28px;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.hero h1 {
+    position: relative;
+    font-size: clamp(24px, 5vw, 42px);
+    color: white;
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #c5d3d9;
+    font-size: 14px;
+}
+
+/* CRICKET PITCH */
+
+.pitch {
+    position: relative;
+    width: 115px;
+    height: 36px;
+    margin: 20px auto 0;
+    background: #bca879;
+    border: 2px solid #e3d4a5;
+    transform: perspective(120px) rotateX(25deg);
+}
+
+.pitch::before,
+.pitch::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: white;
+}
+
+.pitch::before {
+    top: 5px;
+}
+
+.pitch::after {
+    bottom: 5px;
+}
+
+/* MAIN CARD */
+
+.card {
+    background: #101522ed;
+    border: 1px solid var(--primary);
+    border-radius: 18px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 15px 35px #0006;
+}
+
+.team-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.team-crest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.team-title {
+    color: var(--accent);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #b9c4d5;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* INFO PANELS */
+
+.info {
+    background: #ffffff0a;
+    border: 1px solid #ffffff18;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 12px 0;
+    line-height: 1.7;
+}
+
+.role-info {
+    border-left: 4px solid var(--accent);
+}
+
+.ai-info {
+    border-left: 4px solid #70a9ff;
+}
+
+.ai-title {
+    color: #91baff;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* IMPACT PLAYER CARDS */
+
+.swap-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.player-card {
+    min-width: 0;
+    text-align: center;
+    padding: 18px 10px;
+    border-radius: 13px;
+    background: #ffffff08;
+}
+
+.out-card {
+    border: 1px solid #dc6262;
+    background: #9d303020;
+}
+
+.in-card {
+    border: 1px solid #55c58a;
+    background: #2c9b5c20;
+}
+
+.player-icon {
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.player-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.out-card .player-label {
+    color: #ff9292;
+}
+
+.in-card .player-label {
+    color: #82e4a8;
+}
+
+.player-name {
+    overflow-wrap: anywhere;
+    font-size: 17px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.swap-arrow {
+    font-size: 26px;
+    color: var(--accent);
+}
+
+/* OVERSEAS COUNTER */
+
+.overseas {
+    text-align: center;
+    padding: 10px;
+    color: #cbd3e0;
+    font-size: 14px;
+}
+
+.overseas strong {
+    color: var(--accent);
+    font-size: 19px;
+}
+
+/* DROPDOWNS */
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 15px 0 7px;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    background: #1c2436;
+    color: white;
+    border: 1px solid #596378;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--accent);
+}
+
+option {
+    background: #1c2436;
+    color: white;
+}
+
+/* BUTTONS */
+
+button,
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 9px;
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.gold {
+    width: 100%;
+    margin-top: 20px;
+    background: var(--accent);
+    color: #141414;
+    letter-spacing: 1px;
+}
+
+.gold:hover {
+    filter: brightness(1.12);
+}
+
+.reset-btn {
+    background: #ffffff10;
+    border: 1px solid #ffffff25;
+    color: #cbd3e0;
+}
+
+.flash {
+    background: #533b25;
+    border: 1px solid #d6ad65;
+    padding: 13px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.footer {
+    text-align: center;
+    margin: 25px 0;
+    color: #9ba6b8;
+    font-size: 12px;
+}
+
+@media(max-width: 550px) {
+
+    .card {
+        padding: 15px;
+    }
+
+    .player-name {
+        font-size: 14px;
+    }
+
+    .player-icon {
+        font-size: 28px;
+    }
+
+    .swap-arrow {
+        font-size: 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+        🏏 CRICKETMIND AI
+    </div>
+
+    <!-- CRICKET STADIUM HEADER -->
+
+    <section class="hero">
+
+        <div class="floodlights">
+            <span>☀</span>
+            <span>☀</span>
+        </div>
+
+        <p>IPL 2027 · MATCH SUBSTITUTION</p>
+
+        <h1>IMPACT PLAYER</h1>
+
+        <p>One Change. A New Match Strategy.</p>
+
+        <div class="pitch"></div>
+
+    </section>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% for message in messages %}
+
+            <div class="flash">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    <section class="card">
+
+        <div class="team-header">
+
+            <span class="team-crest {{ my_team }}">
+                {{ my_team }}
+            </span>
+
+            <div>
+
+                <div class="team-title">
+                    {{ my_team }}
+                </div>
+
+                <div class="subtitle">
+                    Impact Player Substitution
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% if impact_done %}
+
+            <!-- CONFIRMED IMPACT PLAYER -->
+
+            <div class="info role-info">
+
+                <strong>
+                    ✓ Impact Player Confirmed!
+                </strong>
+
+                <p>
+                    Your Playing XI still contains
+                    11 players.
+                </p>
+
+            </div>
+
+            <div class="swap-grid">
+
+                <div class="player-card out-card">
+
+                    <div class="player-icon">🔴</div>
+
+                    <div class="player-label">
+                        OUT
+                    </div>
+
+                    <div class="player-name">
+                        {{ impact_out }}
+                    </div>
+
+                </div>
+
+                <div class="swap-arrow">
+                    →
+                </div>
+
+                <div class="player-card in-card">
+
+                    <div class="player-icon">🟢</div>
+
+                    <div class="player-label">
+                        IN
+                    </div>
+
+                    <div class="player-name">
+                        {{ impact_in }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="overseas">
+
+                Overseas Players:
+
+                <strong>
+                    {{ current_overseas_count }}/4
+                </strong>
+
+            </div>
+
+            <form
+                method="POST"
+                action="{{ url_for('start_second_innings') }}"
+            >
+
+                <button
+                    type="submit"
+                    class="gold"
+                >
+                    🏏 START SECOND INNINGS →
+                </button>
+
+            </form>
+
+
+        {% else %}
+
+            <!-- INNINGS ROLE -->
+
+            <div class="info role-info">
+
+                {% if innings_role == 'batting' %}
+
+                    <strong>
+                        🏏 Your team batted first.
+                    </strong>
+
+                    <p>
+                        Replace one batter with a fast
+                        bowler or spin bowler from
+                        the remaining squad.
+                    </p>
+
+                {% else %}
+
+                    <strong>
+                        🎯 Your team bowled first.
+                    </strong>
+
+                    <p>
+                        Replace one bowler with a batter
+                        or wicketkeeper-batter from
+                        the remaining squad.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- AI RECOMMENDATION -->
+
+            <div class="info ai-info">
+
+                <div class="ai-title">
+                    🤖 AI Recommendation
+                </div>
+
+                <p>
+                    {{ impact_reason }}
+                </p>
+
+            </div>
+
+
+            {% if impact_recommendation_out %}
+
+            <div class="swap-grid">
+
+                <div class="player-card out-card">
+
+                    <div class="player-icon">🔴</div>
+
+                    <div class="player-label">
+                        OUT
+                    </div>
+
+                    <div
+                        class="player-name"
+                        id="outPreview"
+                    >
+                        {{ impact_recommendation_out }}
+                    </div>
+
+                </div>
+
+                <div class="swap-arrow">
+                    ⇄
+                </div>
+
+                <div class="player-card in-card">
+
+                    <div class="player-icon">🟢</div>
+
+                    <div class="player-label">
+                        IN
+                    </div>
+
+                    <div
+                        class="player-name"
+                        id="inPreview"
+                    >
+                        {{ impact_recommendation }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="info">
+
+                No automatic recommendation available.
+                Check the available player lists.
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="overseas">
+
+                Overseas Players:
+
+                <strong>
+                    {{ current_overseas_count }}/4
+                </strong>
+
+            </div>
+
+
+            <!-- IMPACT PLAYER FORM -->
+
+            <form
+                method="POST"
+                action="{{ url_for('apply_impact_player') }}"
+            >
+
+                <label>
+                    🔴 Outgoing Player
+                </label>
+
+                <select
+                    name="out_player"
+                    id="outPlayer"
+                    required
+                >
+
+                    <option value="">
+                        Select player to replace
+                    </option>
+
+                    {% for player in replace_options %}
+
+                    <option
+                        value="{{ player }}"
+
+                        {% if player ==
+                            impact_recommendation_out %}
+
+                            selected
+
+                        {% endif %}
+                    >
+
+                        {{ player }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <label>
+                    🟢 Incoming Impact Player
+                </label>
+
+                <select
+                    name="in_player"
+                    id="inPlayer"
+                    required
+                >
+
+                    <option value="">
+                        Select Impact Player
+                    </option>
+
+                    {% for player in impact_options %}
+
+                    <option
+                        value="{{ player }}"
+
+                        {% if player ==
+                            impact_recommendation %}
+
+                            selected
+
+                        {% endif %}
+                    >
+
+                        {{ player }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <button
+                    type="submit"
+                    class="gold"
+                >
+
+                    ✓ CONFIRM IMPACT PLAYER
+
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </section>
+
+
+    <a
+        class="btn reset-btn"
+        href="{{ url_for('reset') }}"
+    >
+        🔄 Reset Match
+    </a>
+
+    <div class="footer">
+
+        CRICKETMIND AI · IPL 2027
+
+    </div>
+
+</div>
+
+
+<!-- LIVE PLAYER PREVIEW -->
+
+<script>
+
+const outPlayer =
+    document.getElementById("outPlayer");
+
+const inPlayer =
+    document.getElementById("inPlayer");
+
+const outPreview =
+    document.getElementById("outPreview");
+
+const inPreview =
+    document.getElementById("inPreview");
+
+
+if (outPlayer && outPreview) {
+
+    outPlayer.addEventListener(
+        "change",
+        function() {
+
+            outPreview.textContent =
+                this.value || "Not Selected";
+
+        }
+    );
+
+}
+
+
+if (inPlayer && inPreview) {
+
+    inPlayer.addEventListener(
+        "change",
+        function() {
+
+            inPreview.textContent =
+                this.value || "Not Selected";
+
+        }
+    );
+
+}
+
+</script>
+<script src="{{ url_for('static', filename='team-logos.js') }}"></script>
+
+</body>
+</html>

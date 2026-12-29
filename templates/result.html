@@ -1,0 +1,302 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match Result</title>
+
+<style>
+
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ padding:20px;
+ color:white;
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(circle at top,#243c65,#101a2b 55%,#080e1b);
+ min-height:100vh;
+ position:relative;
+ overflow-x:hidden;
+}
+
+/* Stadium floodlights */
+
+body::before{
+ content:"";
+ position:fixed;
+ top:20px;
+ left:20px;
+ width:180px;
+ height:80px;
+ opacity:.25;
+ pointer-events:none;
+ background:radial-gradient(ellipse,#ffffff,transparent 70%);
+}
+
+body::after{
+ content:"";
+ position:fixed;
+ top:20px;
+ right:20px;
+ width:180px;
+ height:80px;
+ opacity:.25;
+ pointer-events:none;
+ background:radial-gradient(ellipse,#ffffff,transparent 70%);
+}
+
+main{
+ max-width:1000px;
+ margin:auto;
+ position:relative;
+ z-index:1;
+}
+
+.result-header{
+ text-align:center;
+ padding:35px 15px;
+ border-radius:16px;
+ background:linear-gradient(135deg,#172b4d,#263d64,#172b4d);
+ border-bottom:4px solid #f5c542;
+ box-shadow:0 10px 30px #0005;
+}
+
+.trophy{
+ font-size:65px;
+ margin-bottom:10px;
+}
+
+h1{
+ color:#f5c542;
+ font-size:36px;
+ margin:10px 0;
+}
+
+.winner{
+ color:#f5c542;
+ font-size:26px;
+ margin:15px 0;
+}
+
+.teams{
+ font-size:18px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+.card{
+ background:#20283b;
+ padding:20px;
+ border-radius:12px;
+ margin:20px 0;
+ overflow:auto;
+ border:1px solid #34476a;
+ box-shadow:0 6px 15px #0003;
+}
+
+h2{
+ color:#f5c542;
+ margin-top:10px;
+}
+
+h3{
+ color:#65d8ff;
+ margin-top:25px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:500px;
+}
+
+th{
+ background:#142746;
+ color:#f5c542;
+}
+
+th,td{
+ padding:10px;
+ text-align:left;
+ border-bottom:1px solid #40506b;
+}
+
+tr:hover td{
+ background:#ffffff0d;
+}
+
+.score-summary{
+ border-left:4px solid #f5c542;
+}
+
+.score-summary p{
+ font-size:19px;
+ font-weight:bold;
+}
+
+.stadium{
+ text-align:center;
+ color:#b9c9e5;
+ margin:25px 0;
+}
+
+.new-match{
+ display:block;
+ width:220px;
+ margin:25px auto;
+ padding:14px;
+ text-align:center;
+ text-decoration:none;
+ color:#101a2b;
+ background:#f5c542;
+ border-radius:10px;
+ font-weight:bold;
+}
+
+.new-match:hover{
+ background:#ffda68;
+}
+
+@media(max-width:600px){
+ body{padding:10px}
+ h1{font-size:27px}
+ .winner{font-size:22px}
+ .card{padding:12px}
+ body::before,body::after{width:90px}
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+
+<div class="result-header">
+<div class="trophy">🏆</div>
+<h1>Match Result</h1>
+<h2 class="winner">{{ winner }}</h2>
+<p>{{ result_text }}</p>
+<p class="teams">{{ my_team }} vs {{ opponent }}</p>
+</div>
+
+<div class="card score-summary">
+<h2>Score Summary</h2>
+<p>{{ first.batting_team }}: {{ first.runs }}/{{ first.wickets }}</p>
+<p>{{ second.batting_team }}: {{ second.runs }}/{{ second.wickets }}</p>
+</div>
+
+{% for innings, batters, bowlers in [
+(first,first_batting_rows,first_bowling_rows),
+(second,second_batting_rows,second_bowling_rows)] %}
+
+<div class="card">
+
+<h2>{{ innings.batting_team }} Batting</h2>
+
+<table>
+<tr>
+<th>Batter</th>
+<th>R</th>
+<th>B</th>
+<th>4s</th>
+<th>6s</th>
+<th>SR</th>
+<th>Status</th>
+</tr>
+
+{% for p in batters %}
+<tr>
+<td>{{ p.name }}</td>
+<td>{{ p.runs }}</td>
+<td>{{ p.balls }}</td>
+<td>{{ p.fours }}</td>
+<td>{{ p.sixes }}</td>
+<td>{{ p.strike_rate }}</td>
+<td>{{ p.dismissal }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<p>Extras: {{ innings.extras }}</p>
+<p>Total: {{ innings.runs }}/{{ innings.wickets }}</p>
+
+<h2>{{ innings.bowling_team }} Bowling</h2>
+
+<table>
+<tr>
+<th>Bowler</th>
+<th>Overs</th>
+<th>Runs</th>
+<th>Wickets</th>
+<th>Economy</th>
+</tr>
+
+{% for p in bowlers %}
+
+{% if p.overs|float > 0 %}
+
+<tr>
+<td>{{ p.name }}</td>
+<td>{{ p.overs }}</td>
+<td>{{ p.runs }}</td>
+<td>{{ p.wickets }}</td>
+<td>{{ p.economy }}</td>
+</tr>
+
+{% endif %}
+
+{% endfor %}
+
+</table>
+
+<h3>Over Summary</h3>
+
+<table>
+<tr>
+<th>Over</th>
+<th>Bowler</th>
+<th>Runs</th>
+<th>Wickets</th>
+<th>Score</th>
+</tr>
+
+{% for o in innings.over_history %}
+
+<tr>
+<td>{{ o.over }}</td>
+<td>{{ o.bowler }}</td>
+<td>{{ o.runs }}</td>
+<td>{{ o.wickets }}</td>
+<td>{{ o.score }}/{{ o.total_wickets }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endfor %}
+
+{% if selected_stadium %}
+
+<p class="stadium">
+🏟️ {{ selected_stadium[0] }} · {{ selected_stadium[1] }}
+</p>
+
+{% endif %}
+
+<a class="new-match" href="{{ url_for('reset') }}">
+Start New Match
+</a>
+
+</main>
+
+<script src="{{ url_for('static', filename='team-logos.js') }}"></script>
+
+</body>
+</html>

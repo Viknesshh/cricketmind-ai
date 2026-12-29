@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}CricketMind AI{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .team-logo{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            width:38px;
+            height:38px;
+            border-radius:50%;
+            background:var(--team-primary,#172554);
+            color:var(--team-text,#fff);
+            border:2px solid var(--team-accent,#ffd700);
+            font-size:11px;
+            font-weight:900;
+            margin-right:8px;
+            flex-shrink:0;
+        }
+
+        .team-name-logo{
+            display:inline-flex;
+            align-items:center;
+            gap:5px;
+        }
+
+        .team-CSK{
+            --team-primary:#ffcc00;
+            --team-accent:#164194;
+            --team-text:#164194;
+        }
+
+        .team-MI{
+            --team-primary:#004ba0;
+            --team-accent:#d1ab3e;
+            --team-text:white;
+        }
+
+        .team-RCB{
+            --team-primary:#d71920;
+            --team-accent:#d4af37;
+            --team-text:white;
+        }
+
+        .team-KKR{
+            --team-primary:#3a225d;
+            --team-accent:#d4af37;
+            --team-text:white;
+        }
+
+        .team-SRH{
+            --team-primary:#f26522;
+            --team-accent:#151515;
+            --team-text:white;
+        }
+
+        .team-RR{
+            --team-primary:#e91e89;
+            --team-accent:#17469e;
+            --team-text:white;
+        }
+
+        .team-DC{
+            --team-primary:#17449b;
+            --team-accent:#e31b23;
+            --team-text:white;
+        }
+
+        .team-PBKS{
+            --team-primary:#ed1b24;
+            --team-accent:#b9b9b9;
+            --team-text:white;
+        }
+
+        .team-GT{
+            --team-primary:#1c2940;
+            --team-accent:#77c9e8;
+            --team-text:white;
+        }
+
+        .team-LSG{
+            --team-primary:#21b8d3;
+            --team-accent:#e65b24;
+            --team-text:white;
+        }
+
+        .team-badge{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            min-width:44px;
+            height:44px;
+            border-radius:50%;
+            background:var(--team-primary);
+            color:var(--team-text);
+            border:3px solid var(--team-accent);
+            font-weight:900;
+            font-size:12px;
+            box-shadow:0 3px 12px #0004;
+        }
+
+        .flash-container{
+            max-width:1100px;
+            margin:15px auto;
+        }
+
+        .flash-message{
+            padding:12px 18px;
+            margin-bottom:10px;
+            border-radius:8px;
+            background:#1e293b;
+            color:white;
+            border-left:4px solid #38bdf8;
+        }
+
+        .flash-success{
+            border-color:#22c55e;
+        }
+
+        .flash-error,
+        .flash-danger{
+            border-color:#ef4444;
+        }
+
+        .flash-warning{
+            border-color:#eab308;
+        }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body class="team-{{ session.get('my_team','') }}">
+
+<header class="navbar">
+
+    <a href="{{ url_for('index') }}" class="brand">
+        🏏 CricketMind AI
+    </a>
+
+    <nav>
+
+        {% if session.get('user_id') %}
+
+            <a href="{{ url_for('index') }}">
+                Home
+            </a>
+
+            <a href="{{ url_for('select_team') }}">
+                Teams
+            </a>
+
+            <a href="{{ url_for('stadium') }}">
+                Stadium
+            </a>
+
+            <a href="{{ url_for('reset') }}">
+                New Match
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    {% with messages =
+        get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            <div class="flash-container">
+
+                {% for category,message in messages %}
+
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer>
+
+    <p>
+        CricketMind AI — IPL 2027 Simulation
+    </p>
+
+</footer>
+
+{% block scripts %}{% endblock %}
+<script src="{{ url_for('static', filename='team-logos.js') }}"></script>
+
+</body>
+</html>

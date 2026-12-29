@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>CricketMind AI | Authentication</title>
+
+<style>
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial, sans-serif;
+    color:#ffffff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 110%,
+            #174f35 0%,
+            #102b27 30%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 50% 10%,
+            #263653 0%,
+            #101a2d 45%,
+            #080e1a 100%
+        );
+}
+
+/* =========================================
+   STADIUM FLOODLIGHTS
+========================================= */
+
+.floodlights{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.light{
+    position:absolute;
+    top:8%;
+    width:110px;
+    height:30px;
+    border-radius:6px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #fff9d6 0px,
+            #fff9d6 8px,
+            #b8b8a8 10px,
+            #fff9d6 12px
+        );
+
+    box-shadow:
+        0 0 20px #fff8c9,
+        0 0 70px rgba(255,245,190,.65),
+        0 40px 100px rgba(255,255,255,.18);
+}
+
+.light.left{
+    left:8%;
+    transform:rotate(-15deg);
+}
+
+.light.right{
+    right:8%;
+    transform:rotate(15deg);
+}
+
+.light::after{
+    content:"";
+    position:absolute;
+    top:28px;
+    left:48px;
+    width:10px;
+    height:180px;
+    background:#626b78;
+    z-index:-1;
+}
+
+/* =========================================
+   STADIUM STANDS
+========================================= */
+
+.stands{
+    position:fixed;
+    left:-5%;
+    right:-5%;
+    bottom:0;
+    height:28%;
+    pointer-events:none;
+
+    border-radius:50% 50% 0 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #111b2b 0px,
+            #111b2b 8px,
+            #263348 9px,
+            #263348 11px
+        );
+
+    border-top:3px solid #a98742;
+    opacity:.7;
+}
+
+/* =========================================
+   CRICKET PITCH
+========================================= */
+
+.ground{
+    position:fixed;
+    bottom:-100px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:800px;
+    height:260px;
+
+    border-radius:50%;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #194a32 0px,
+            #194a32 60px,
+            #1d5638 60px,
+            #1d5638 120px
+        );
+
+    border:2px solid rgba(255,255,255,.25);
+    opacity:.5;
+    pointer-events:none;
+}
+
+.ground::after{
+    content:"";
+    position:absolute;
+    width:55px;
+    height:160px;
+    left:50%;
+    top:35px;
+    transform:translateX(-50%);
+    background:#a28b63;
+    border-radius:5px;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.auth-wrapper{
+    width:100%;
+    max-width:1100px;
+    padding:35px;
+
+    display:grid;
+    grid-template-columns:1fr 440px;
+
+    align-items:center;
+    gap:60px;
+
+    position:relative;
+    z-index:2;
+}
+
+/* =========================================
+   LEFT SIDE
+========================================= */
+
+.hero{
+    padding:25px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    color:#f5c542;
+    font-size:20px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.brand-icon{
+    font-size:30px;
+}
+
+.season{
+    display:inline-block;
+
+    margin-top:35px;
+    padding:8px 15px;
+
+    color:#f5c542;
+    background:rgba(245,197,66,.08);
+
+    border:1px solid rgba(245,197,66,.4);
+    border-radius:30px;
+
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+.hero h1{
+    margin-top:25px;
+
+    font-size:55px;
+    line-height:1.1;
+    font-weight:800;
+}
+
+.hero h1 span{
+    color:#f5c542;
+}
+
+.hero p{
+    margin-top:22px;
+
+    color:#b8c2d3;
+    font-size:16px;
+    line-height:1.8;
+
+    max-width:480px;
+}
+
+.red-line{
+    width:90px;
+    height:5px;
+
+    margin-top:25px;
+
+    border-radius:10px;
+
+    background:linear-gradient(
+        90deg,
+        #dc2638,
+        #f5c542
+    );
+}
+
+.features{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:30px;
+}
+
+.feature{
+    padding:10px 15px;
+
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:8px;
+
+    color:#dce4ef;
+    font-size:13px;
+}
+
+/* =========================================
+   AUTH CARD
+========================================= */
+
+.auth-card{
+    position:relative;
+
+    width:100%;
+    padding:38px;
+
+    background:rgba(13,23,40,.93);
+
+    border:1px solid #334159;
+    border-top:3px solid #dc2638;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.45),
+        0 0 35px rgba(220,38,56,.08);
+}
+
+.card-icon{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.auth-card h2{
+    font-size:30px;
+    color:#f5c542;
+}
+
+.subtitle{
+    margin-top:8px;
+    margin-bottom:25px;
+
+    color:#aebbd0;
+    font-size:14px;
+    line-height:1.5;
+}
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.field{
+    margin-bottom:18px;
+}
+
+.field label{
+    display:block;
+    margin-bottom:8px;
+
+    color:#e0e7f0;
+    font-size:13px;
+    font-weight:600;
+}
+
+.field input{
+    width:100%;
+
+    padding:14px 15px;
+
+    border:1px solid #35445c;
+    border-radius:8px;
+
+    background:#101b2d;
+
+    color:white;
+    font-size:15px;
+
+    outline:none;
+
+    transition:.25s;
+}
+
+.field input::placeholder{
+    color:#77869d;
+}
+
+.field input:focus{
+    border-color:#f5c542;
+
+    box-shadow:
+        0 0 0 3px rgba(245,197,66,.12);
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.submit-btn{
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+    border-radius:8px;
+
+    background:linear-gradient(
+        135deg,
+        #b7192b,
+        #e73547
+    );
+
+    color:white;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.submit-btn:hover{
+    background:linear-gradient(
+        135deg,
+        #d32337,
+        #f04455
+    );
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 25px rgba(220,38,56,.35);
+}
+
+.submit-btn:active{
+    transform:scale(.98);
+}
+
+/* =========================================
+   FLASH MESSAGES
+========================================= */
+
+.alert{
+    padding:12px 14px;
+
+    margin-bottom:18px;
+
+    border-radius:8px;
+
+    font-size:13px;
+    line-height:1.5;
+}
+
+.alert.error,
+.alert.danger{
+    background:rgba(220,38,56,.15);
+
+    border:1px solid #dc2638;
+
+    color:#ff9ca8;
+}
+
+.alert.success{
+    background:rgba(34,197,94,.12);
+
+    border:1px solid #22c55e;
+
+    color:#86efac;
+}
+
+.alert.message{
+    background:rgba(245,197,66,.1);
+
+    border:1px solid #f5c542;
+
+    color:#f5c542;
+}
+
+/* =========================================
+   SWITCH LOGIN / REGISTER
+========================================= */
+
+.switch-text{
+    margin-top:24px;
+
+    text-align:center;
+
+    color:#aebbd0;
+    font-size:14px;
+}
+
+.switch-text a{
+    color:#f5c542;
+
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.switch-text a:hover{
+    text-decoration:underline;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer-text{
+    margin-top:22px;
+
+    text-align:center;
+
+    color:#74839a;
+
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media(max-width:850px){
+
+    .auth-wrapper{
+        grid-template-columns:1fr;
+        max-width:500px;
+        gap:25px;
+        padding:20px;
+    }
+
+    .hero{
+        text-align:center;
+        padding:10px;
+    }
+
+    .brand{
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .hero p{
+        margin:15px auto;
+    }
+
+    .red-line{
+        margin:20px auto;
+    }
+
+    .features{
+        justify-content:center;
+        margin-top:15px;
+    }
+
+    .season{
+        margin-top:15px;
+    }
+
+    .light{
+        width:65px;
+        height:20px;
+    }
+
+    .light.left{
+        left:3%;
+    }
+
+    .light.right{
+        right:3%;
+    }
+}
+
+@media(max-width:480px){
+
+    .auth-card{
+        padding:25px 20px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .auth-card h2{
+        font-size:25px;
+    }
+
+    .feature{
+        font-size:11px;
+        padding:8px 10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- STADIUM BACKGROUND -->
+
+<div class="floodlights">
+
+    <div class="light left"></div>
+
+    <div class="light right"></div>
+
+</div>
+
+<div class="stands"></div>
+
+<div class="ground"></div>
+
+
+<!-- MAIN AUTHENTICATION -->
+
+<div class="auth-wrapper">
+
+    <!-- LEFT SIDE -->
+
+    <section class="hero">
+
+        <div class="brand">
+
+            <span class="brand-icon">🏏</span>
+
+            CRICKETMIND AI
+
+        </div>
+
+        <div class="season">
+
+            IPL SEASON 2027
+
+        </div>
+
+        <h1>
+
+            Think Cricket.
+
+            <br>
+
+            Play <span>Smarter.</span>
+
+        </h1>
+
+        <div class="red-line"></div>
+
+        <p>
+
+            Experience intelligent cricket match simulation,
+            AI-based Playing XI recommendations,
+            smart bowling strategies and real-time score analysis.
+
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                🏆 IPL Teams
+            </div>
+
+            <div class="feature">
+                🧠 AI Analysis
+            </div>
+
+            <div class="feature">
+                📊 Live Scoreboard
+            </div>
+
+            <div class="feature">
+                🏏 Match Simulation
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOGIN / REGISTER CARD -->
+
+    <section class="auth-card">
+
+        {% if register %}
+
+        <div class="card-icon">🏆</div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+
+            Join CricketMind AI and start your IPL journey.
+
+        </p>
+
+        {% else %}
+
+        <div class="card-icon">🏏</div>
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+
+            Login to continue your cricket experience.
+
+        </p>
+
+        {% endif %}
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="alert {{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- AUTH FORM -->
+
+        <form method="POST">
+
+            {% if register %}
+
+            <div class="field">
+
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    minlength="1"
+                    maxlength="100"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="field">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    maxlength="150"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    minlength="6"
+                    autocomplete="{% if register %}new-password{% else %}current-password{% endif %}"
+                    required
+                >
+
+            </div>
+
+
+            {% if register %}
+
+            <div class="field">
+
+                <label for="confirm">Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirm"
+                    name="confirm"
+                    placeholder="Re-enter your password"
+                    minlength="6"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+            {% endif %}
+
+
+            <button type="submit" class="submit-btn">
+
+                {% if register %}
+
+                    Create Account
+
+                {% else %}
+
+                    Login
+
+                {% endif %}
+
+            </button>
+
+        </form>
+
+
+        <!-- PAGE SWITCH -->
+
+        <div class="switch-text">
+
+            {% if register %}
+
+                Already have an account?
+
+                <a href="{{ url_for('login') }}">
+                    Login
+                </a>
+
+            {% else %}
+
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+                    Register Now
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="footer-text">
+
+            CRICKETMIND AI © 2027
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+
+</html>

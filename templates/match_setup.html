@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width">
+<title>Match Setup</title>
+<style>
+body{
+ background:#101827;color:white;
+ font-family:Arial;padding:25px;text-align:center
+}
+.card{
+ max-width:600px;margin:auto;
+ background:#20283b;padding:30px;border-radius:15px
+}
+button{
+ padding:15px;background:#b30b25;color:white;
+ border:0;border-radius:8px;cursor:pointer
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Match Setup</h1>
+<h2>{{ my_team }} vs {{ opponent }}</h2>
+<p>IPL 2027</p>
+
+{% for m in get_flashed_messages() %}
+<p>{{ m }}</p>
+{% endfor %}
+
+<a href="{{ url_for('playing_xi') }}">
+<button>Select Playing XI</button>
+</a>
+</div>
+<script src="{{ url_for('static', filename='team-logos.js') }}"></script>
+</body>
+</html>

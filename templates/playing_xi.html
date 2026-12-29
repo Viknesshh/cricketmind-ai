@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Playing XI | CricketMind AI</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    --primary: #b30b25;
+    --secondary: #142952;
+    --accent: #f5c542;
+
+    min-height: 100vh;
+    padding: 24px 14px;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            var(--primary),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #080b13,
+            var(--secondary),
+            #080b13
+        );
+
+    background-attachment: fixed;
+}
+
+/* ALL 10 IPL TEAM THEMES */
+
+body:has(.RCB) {
+    --primary: #b30b25;
+    --secondary: #10234b;
+    --accent: #f5c542;
+}
+
+body:has(.CSK) {
+    --primary: #d8ad10;
+    --secondary: #173c80;
+    --accent: #ffe354;
+}
+
+body:has(.MI) {
+    --primary: #1769b0;
+    --secondary: #102c64;
+    --accent: #e6bd59;
+}
+
+body:has(.KKR) {
+    --primary: #643399;
+    --secondary: #261444;
+    --accent: #d8b75d;
+}
+
+body:has(.SRH) {
+    --primary: #dc6428;
+    --secondary: #24242b;
+    --accent: #ffac50;
+}
+
+body:has(.RR) {
+    --primary: #c43e86;
+    --secondary: #243a80;
+    --accent: #ff91c6;
+}
+
+body:has(.DC) {
+    --primary: #205eb5;
+    --secondary: #143675;
+    --accent: #ef5966;
+}
+
+body:has(.PBKS) {
+    --primary: #c52d39;
+    --secondary: #333c50;
+    --accent: #e8d8b1;
+}
+
+body:has(.GT) {
+    --primary: #24435f;
+    --secondary: #12223b;
+    --accent: #d2b875;
+}
+
+body:has(.LSG) {
+    --primary: #258fbd;
+    --secondary: #174879;
+    --accent: #77dcff;
+}
+
+.container {
+    max-width: 1180px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-size: 30px;
+}
+
+.header p {
+    margin-top: 8px;
+}
+
+.muted {
+    color: #c0c7d4;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.card {
+    background: #111522e8;
+    border: 1px solid var(--primary);
+    border-radius: 16px;
+    padding: 22px;
+    margin: 18px 0;
+    box-shadow: 0 8px 25px #0005;
+}
+
+h2 {
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-size: 21px;
+}
+
+.team-crest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--accent);
+    color: white;
+    font-weight: 900;
+    font-size: 13px;
+    margin-right: 10px;
+}
+
+.opponent-crest {
+    background: #344054;
+}
+
+.progress-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.counter {
+    flex: 1;
+    min-width: 120px;
+    background: #ffffff0a;
+    border: 1px solid #ffffff20;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+.counter strong {
+    display: block;
+    color: var(--accent);
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.counter span {
+    font-size: 12px;
+    color: #c0c7d4;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(210px, 1fr)
+    );
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.slot {
+    position: relative;
+    background: #202535;
+    border: 1px solid #41495d;
+    border-radius: 10px;
+    padding: 15px;
+    transition: 0.2s;
+}
+
+.slot.selected {
+    border-color: var(--accent);
+    background: #ffffff12;
+    box-shadow: 0 0 10px #ffffff15;
+}
+
+.slot.selected::after {
+    content: "✓";
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    background: #111522;
+    color: white;
+    border: 1px solid #555e72;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+select:focus {
+    border-color: var(--accent);
+}
+
+option {
+    background: #151a28;
+    color: white;
+}
+
+button,
+.btn {
+    display: inline-block;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.gold {
+    background: var(--accent);
+    color: #111;
+}
+
+.dark {
+    background: #41495a;
+    color: white;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.flash,
+.notice {
+    padding: 14px;
+    margin: 12px 0;
+    background: #ffffff0c;
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    line-height: 1.6;
+}
+
+.notice ol {
+    margin: 10px 0 10px 22px;
+}
+
+.players {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(205px, 1fr)
+    );
+    gap: 10px;
+}
+
+.player,
+.analysis-item {
+    background: #202535;
+    border: 1px solid #41495d;
+    border-radius: 9px;
+    padding: 13px;
+    line-height: 1.6;
+}
+
+.tag {
+    display: inline-block;
+    background: #ffffff16;
+    color: var(--accent);
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-size: 10px;
+    margin: 3px;
+}
+
+.analysis {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(175px, 1fr)
+    );
+    gap: 10px;
+}
+
+.footer {
+    text-align: center;
+    color: #9ba5b5;
+    font-size: 12px;
+    margin: 25px 0;
+}
+
+@media(max-width: 600px) {
+
+    .card {
+        padding: 15px;
+    }
+
+    button,
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>🏏 CRICKETMIND AI</h1>
+
+        <p class="muted">
+            IPL 2027 · Playing XI Selection
+        </p>
+
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+
+        {% for message in messages %}
+
+            <div class="flash">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    <!-- USER TEAM -->
+
+    <section class="card">
+
+        <h2>
+            <span class="team-crest {{ my_team }}">
+                {{ my_team }}
+            </span>
+
+            {{ my_team }} — Your Playing XI
+        </h2>
+
+        <p class="muted">
+            Select exactly 11 players in batting order.
+            Maximum 4 overseas players.
+            At least one wicketkeeper required.
+        </p>
+
+
+        <!-- SELECTION COUNTERS -->
+
+        <div class="progress-panel">
+
+            <div class="counter">
+
+                <strong id="selectedCount">
+                    0 / 11
+                </strong>
+
+                <span>Players Selected</span>
+
+            </div>
+
+            <div class="counter">
+
+                <strong id="overseasCount">
+                    0 / 4
+                </strong>
+
+                <span>Overseas Players</span>
+
+            </div>
+
+            <div class="counter">
+
+                <strong id="remainingCount">
+                    11
+                </strong>
+
+                <span>Remaining</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MANUAL PLAYING XI -->
+
+        <form
+            method="POST"
+            action="{{ url_for('save_xi') }}"
+            id="xiForm"
+        >
+
+            <div class="grid">
+
+                {% for i in range(1,12) %}
+
+                <div class="slot">
+
+                    <label for="player_{{ i }}">
+
+                        {% if i == 1 %}
+                            🏏 Opener 1
+                        {% elif i == 2 %}
+                            🏏 Opener 2
+                        {% elif i <= 6 %}
+                            🏏 Batting Position {{ i }}
+                        {% else %}
+                            🎯 Batting Position {{ i }}
+                        {% endif %}
+
+                    </label>
+
+                    <select
+                        name="player_{{ i }}"
+                        id="player_{{ i }}"
+                        class="player-dropdown"
+                        required
+                    >
+
+                        <option value="">
+                            Select Player
+                        </option>
+
+                        {% for player in squad %}
+
+                        <option
+                            value="{{ player[0] }}"
+                            data-nationality="{{ player[1]|lower }}"
+
+                            {% if user_xi
+                                and user_xi|length >= i
+                                and user_xi[i-1] == player[0] %}
+                                selected
+                            {% endif %}
+                        >
+
+                            {{ player[0] }}
+                            — {{ player[2] }}
+
+                            {% if player[1]|lower
+                                not in ['indian','india'] %}
+
+                                ⭐ Overseas
+
+                            {% endif %}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="actions">
+
+                <button type="submit">
+                    💾 Save Playing XI
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- AI SUGGEST XI -->
+
+        <form
+            method="POST"
+            action="{{ url_for('ai_suggest_xi') }}"
+        >
+
+            <div class="actions">
+
+                <button
+                    class="gold"
+                    type="submit"
+                >
+                    🤖 AI Suggest My Playing XI
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- SAVED XI -->
+
+        {% if user_xi %}
+
+        <div class="notice">
+
+            <strong>Current Selected XI</strong>
+
+            <ol>
+
+                {% for player in user_xi %}
+
+                    <li>{{ player }}</li>
+
+                {% endfor %}
+
+            </ol>
+
+            {% set stats = namespace(
+                overseas=0,
+                keepers=0
+            ) %}
+
+            {% for selected_name in user_xi %}
+
+                {% for p in squad %}
+
+                    {% if p[0] == selected_name %}
+
+                        {% if p[1]|lower
+                            not in ['indian','india'] %}
+
+                            {% set stats.overseas =
+                                stats.overseas + 1 %}
+
+                        {% endif %}
+
+                        {% if 'keeper' in p[2]|lower
+                            or 'wicket' in p[2]|lower %}
+
+                            {% set stats.keepers =
+                                stats.keepers + 1 %}
+
+                        {% endif %}
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% endfor %}
+
+            Players: {{ user_xi|length }}/11
+
+            · Overseas: {{ stats.overseas }}/4
+
+            · Wicketkeepers: {{ stats.keepers }}
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- OPPONENT AI XI -->
+
+    <section class="card">
+
+        <h2>
+
+            <span class="team-crest opponent-crest">
+                {{ opponent }}
+            </span>
+
+            🤖 AI Opponent — {{ opponent }}
+
+        </h2>
+
+        <p class="muted">
+
+            Captain:
+            <strong>{{ opponent_captain }}</strong>
+
+            · Probable IPL 2027 Playing XI
+
+        </p>
+
+        <div class="players">
+
+            {% for player in opponent_xi %}
+
+            <div class="player">
+
+                <strong>
+                    {{ loop.index }}. {{ player }}
+                </strong>
+
+                {% if player == opponent_captain %}
+
+                    <span class="tag">
+                        CAPTAIN
+                    </span>
+
+                {% endif %}
+
+                {% for p in SQUADS[opponent] %}
+
+                    {% if p[0] == player %}
+
+                        {% if p[1]|lower
+                            not in ['indian','india'] %}
+
+                            <span class="tag">
+                                OVERSEAS
+                            </span>
+
+                        {% endif %}
+
+                        {% if 'keeper' in p[2]|lower
+                            or 'wicket' in p[2]|lower %}
+
+                            <span class="tag">
+                                WK
+                            </span>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="notice">
+
+            AI Rules:
+
+            11 Players · Maximum 4 Overseas
+            · Wicketkeeper Included
+            · Captain Included When Available
+
+        </div>
+
+    </section>
+
+
+    <!-- AI ANALYSIS -->
+
+    <section class="card">
+
+        <h2>🧠 AI Team Analysis</h2>
+
+        <div class="analysis">
+
+            {% for item in ai_analysis %}
+
+            <div class="analysis-item">
+
+                <strong>{{ item.heading }}</strong>
+
+                <p class="muted">
+                    {{ item.detail }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- START MATCH -->
+
+    <section class="card">
+
+        <h2>🏆 Start Match</h2>
+
+        <p class="muted">
+
+            Save your Playing XI before starting.
+            Your batting order will be preserved.
+
+        </p>
+
+        <div class="actions">
+
+            <form
+                method="POST"
+                action="{{ url_for('start_match') }}"
+            >
+
+                <button
+                    class="gold"
+                    type="submit"
+                >
+
+                    🏏 Confirm XI & Start Match
+
+                </button>
+
+            </form>
+
+            <a
+                class="btn dark"
+                href="{{ url_for('reset') }}"
+            >
+
+                🔄 Reset Match
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+
+        CRICKETMIND AI · IPL 2027
+
+    </div>
+
+</div>
+
+
+<!-- PLAYER SELECTION VALIDATION -->
+
+<script>
+
+const dropdowns =
+    document.querySelectorAll(".player-dropdown");
+
+const selectedCount =
+    document.getElementById("selectedCount");
+
+const overseasCount =
+    document.getElementById("overseasCount");
+
+const remainingCount =
+    document.getElementById("remainingCount");
+
+const form =
+    document.getElementById("xiForm");
+
+
+function updateSelection() {
+
+    let selected = [];
+    let overseas = 0;
+
+    dropdowns.forEach(function(dropdown) {
+
+        const value = dropdown.value;
+
+        const slot =
+            dropdown.closest(".slot");
+
+        slot.classList.toggle(
+            "selected",
+            value !== ""
+        );
+
+        if (value !== "") {
+
+            selected.push(value);
+
+            const option =
+                dropdown.options[
+                    dropdown.selectedIndex
+                ];
+
+            const nationality =
+                option.dataset.nationality;
+
+            if (
+                nationality !== "indian" &&
+                nationality !== "india"
+            ) {
+
+                overseas++;
+
+            }
+
+        }
+
+    });
+
+
+    selectedCount.textContent =
+        selected.length + " / 11";
+
+    overseasCount.textContent =
+        overseas + " / 4";
+
+    remainingCount.textContent =
+        Math.max(0, 11 - selected.length);
+
+
+    dropdowns.forEach(function(dropdown) {
+
+        const currentValue =
+            dropdown.value;
+
+        Array.from(dropdown.options)
+            .forEach(function(option) {
+
+                if (
+                    option.value !== "" &&
+                    option.value !== currentValue &&
+                    selected.includes(option.value)
+                ) {
+
+                    option.disabled = true;
+
+                } else {
+
+                    option.disabled = false;
+
+                }
+
+            });
+
+    });
+
+}
+
+
+dropdowns.forEach(function(dropdown) {
+
+    dropdown.addEventListener(
+        "change",
+        updateSelection
+    );
+
+});
+
+
+form.addEventListener("submit", function(event) {
+
+    const selected = [];
+
+    let overseas = 0;
+
+    dropdowns.forEach(function(dropdown) {
+
+        if (dropdown.value) {
+
+            selected.push(dropdown.value);
+
+            const option =
+                dropdown.options[
+                    dropdown.selectedIndex
+                ];
+
+            const nationality =
+                option.dataset.nationality;
+
+            if (
+                nationality !== "indian" &&
+                nationality !== "india"
+            ) {
+
+                overseas++;
+
+            }
+
+        }
+
+    });
+
+
+    if (selected.length !== 11) {
+
+        event.preventDefault();
+
+        alert("Please select all 11 players.");
+
+        return;
+
+    }
+
+
+    if (new Set(selected).size !== 11) {
+
+        event.preventDefault();
+
+        alert("Duplicate players are not allowed.");
+
+        return;
+
+    }
+
+
+    if (overseas > 4) {
+
+        event.preventDefault();
+
+        alert("Maximum 4 overseas players allowed.");
+
+        return;
+
+    }
+
+});
+
+
+updateSelection();
+
+</script>
+<script src="{{ url_for('static', filename='team-logos.js') }}"></script>
+
+</body>
+</html>

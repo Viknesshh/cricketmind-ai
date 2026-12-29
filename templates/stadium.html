@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stadium Selection | CricketMind AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 50% 0%, #284b43, transparent 65%),
+        linear-gradient(160deg, #071510, #102a20, #06110d);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+.brand {
+    text-align: center;
+    color: #e8c766;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 50px 20px 65px;
+    margin: 20px 0 30px;
+    border: 1px solid #3d5c4b;
+    border-radius: 20px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #0000 0 48px,
+            #ffffff08 49px 50px
+        ),
+        linear-gradient(
+            180deg,
+            #07151d,
+            #163b32 55%,
+            #174d32 56%,
+            #102e20
+        );
+    box-shadow: 0 15px 40px #0005;
+}
+
+.hero h1 {
+    position: relative;
+    font-size: clamp(26px, 5vw, 45px);
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+.hero p {
+    position: relative;
+    color: #b8d0c1;
+    line-height: 1.6;
+}
+
+.lights {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    top: 12px;
+    left: 8%;
+    right: 8%;
+    font-size: 32px;
+    opacity: 0.6;
+}
+
+.pitch {
+    width: 130px;
+    height: 40px;
+    margin: 25px auto 0;
+    background: #bca97c;
+    border: 3px solid #e2d5a5;
+    transform: perspective(150px) rotateX(25deg);
+    box-shadow: 0 0 25px #8bd88655;
+}
+
+.pitch::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: white;
+    margin: 5px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #e8c766;
+    margin-bottom: 20px;
+}
+
+.stadium-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+    gap: 18px;
+}
+
+.stadium-card {
+    position: relative;
+    display: block;
+    text-align: left;
+    padding: 25px;
+    min-height: 210px;
+    border-radius: 15px;
+    border: 2px solid #385748;
+    background: linear-gradient(
+        145deg,
+        #203b32,
+        #101e19
+    );
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.stadium-card:hover {
+    transform: translateY(-4px);
+    border-color: #e8c766;
+}
+
+.stadium-card.active {
+    border-color: #e8c766;
+    background: linear-gradient(
+        145deg,
+        #3a482a,
+        #14251b
+    );
+    box-shadow: 0 0 20px #e8c76644;
+}
+
+.stadium-card input {
+    position: absolute;
+    opacity: 0;
+}
+
+.stadium-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.team-name {
+    color: #e8c766;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.stadium-name {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.location {
+    color: #b9cabe;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.check {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    width: 25px;
+    height: 25px;
+    border: 2px solid #82998a;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 21px;
+}
+
+.active .check {
+    background: #e8c766;
+    border-color: #e8c766;
+    color: #14231a;
+}
+
+.flash {
+    padding: 12px;
+    background: #51382b;
+    border: 1px solid #b9945c;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 15px 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.confirm-btn {
+    background: #e8c766;
+    color: #14231a;
+}
+
+.confirm-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.footer {
+    text-align: center;
+    color: #789080;
+    font-size: 12px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+        🏏 CRICKETMIND AI
+    </div>
+
+    <section class="hero">
+
+        <div class="lights">
+            <span>☀</span>
+            <span>☀</span>
+        </div>
+
+        <p>IPL 2027 TOURNAMENT</p>
+
+        <h1>SELECT YOUR STADIUM</h1>
+
+        <p>
+            Choose the home ground where
+            the match will be played.
+        </p>
+
+        <div class="pitch"></div>
+
+    </section>
+
+    {% for message in get_flashed_messages() %}
+        <div class="flash">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <h2 class="section-title">
+        🏟 Available Stadiums
+    </h2>
+
+    <form method="POST" id="stadiumForm">
+
+        <div class="stadium-grid">
+
+            {% for team, stadium in choices.items() %}
+
+            <label class="stadium-card">
+
+                <input
+                    type="radio"
+                    name="stadium"
+                    value="{{ team }}"
+                    required
+                >
+
+                <span class="check">✓</span>
+
+                <div class="stadium-icon">
+                    🏟️
+                </div>
+
+                <div class="team-name">
+                    {{ team }} HOME GROUND
+                </div>
+
+                <div class="stadium-name">
+                    {{ stadium[0] }}
+                </div>
+
+                <div class="location">
+                    📍 {{ stadium[1] }}
+                </div>
+
+                <div class="location">
+                    🏏 {{ stadium[2] }}
+                </div>
+
+            </label>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                type="submit"
+                class="confirm-btn"
+                id="confirmButton"
+                disabled
+            >
+                CONFIRM STADIUM →
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="footer">
+        CRICKETMIND AI · IPL 2027
+    </div>
+
+</div>
+
+<script>
+const stadiumCards =
+    document.querySelectorAll(".stadium-card");
+
+const confirmButton =
+    document.getElementById("confirmButton");
+
+stadiumCards.forEach(function(card) {
+
+    const radio = card.querySelector("input");
+
+    radio.addEventListener("change", function() {
+
+        stadiumCards.forEach(function(item) {
+            item.classList.remove("active");
+        });
+
+        card.classList.add("active");
+
+        confirmButton.disabled = false;
+
+    });
+
+});
+</script>
+<script src="{{ url_for('static', filename='team-logos.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Batting Order</h1>
+
+<div class="card">
+
+    <form method="post">
+
+        {% for position in range(1, 12) %}
+
+        <label>Position {{ position }}</label>
+
+        <select name="player_{{ position }}" required>
+
+            {% for player in players %}
+
+            <option
+                value="{{ player }}"
+                {% if loop.index == position %}selected{% endif %}
+            >
+                {{ player }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        {% endfor %}
+
+        <button>Start First Innings</button>
+
+    </form>
+
+</div>
+{% endblock %}
