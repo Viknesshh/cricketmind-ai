@@ -1138,40 +1138,47 @@ def simulate_until_over(
 # IMPACT PLAYER
 # =========================================================
 
+def is_valid_impact_swap(team, xi, outgoing, incoming):
+    """Validate an Impact substitution against the original Playing XI."""
+    if outgoing not in xi or incoming in xi:
+        return False
+
+    initial_overseas = overseas_count(team, xi)
+    if initial_overseas > 4:
+        return False
+
+    # Project rule: with four overseas starters, neither the outgoing
+    # nor incoming Impact Player may be overseas.
+    if initial_overseas == 4:
+        if is_overseas(team, outgoing) or is_overseas(team, incoming):
+            return False
+
+    new_xi = [p for p in xi if p != outgoing] + [incoming]
+    return len(new_xi) == 11 and overseas_count(team, new_xi) <= 4
+
+
 def get_impact_options(team, xi, innings_role):
-
-    remaining = [
-        p[0] for p in SQUADS[team]
-        if p[0] not in xi
-    ]
-
+    """Return only incoming players who have at least one legal swap."""
+    remaining = [p[0] for p in SQUADS[team] if p[0] not in xi]
     if innings_role == "batting":
-
-        return [
-            name for name in remaining
-            if is_bowling_option(team, name)
-        ]
-
-    return [
-        name for name in remaining
-        if is_batter(get_player_role(team, name))
-        or is_wicketkeeper(get_player_role(team, name))
-    ]
+        incoming = [p for p in remaining if is_bowling_option(team, p)]
+        outgoing = [p for p in xi if is_batter(get_player_role(team, p))]
+    else:
+        incoming = [p for p in remaining if is_batter(get_player_role(team, p)) or is_wicketkeeper(get_player_role(team, p))]
+        outgoing = [p for p in xi if is_bowling_option(team, p)]
+    return [p for p in incoming if any(is_valid_impact_swap(team, xi, old, p) for old in outgoing)]
 
 
 def get_replace_options(team, xi, innings_role):
-
+    """Return only outgoing players who have at least one legal replacement."""
+    remaining = [p[0] for p in SQUADS[team] if p[0] not in xi]
     if innings_role == "batting":
-
-        return [
-            name for name in xi
-            if is_batter(get_player_role(team, name))
-        ]
-
-    return [
-        name for name in xi
-        if is_bowling_option(team, name)
-    ]
+        incoming = [p for p in remaining if is_bowling_option(team, p)]
+        outgoing = [p for p in xi if is_batter(get_player_role(team, p))]
+    else:
+        incoming = [p for p in remaining if is_batter(get_player_role(team, p)) or is_wicketkeeper(get_player_role(team, p))]
+        outgoing = [p for p in xi if is_bowling_option(team, p)]
+    return [p for p in outgoing if any(is_valid_impact_swap(team, xi, p, new) for new in incoming)]
 
 
 def make_impact_recommendation(team, xi, innings_role):
@@ -1192,7 +1199,7 @@ def make_impact_recommendation(team, xi, innings_role):
             new_xi = [p for p in xi if p != old_player]
             new_xi.append(candidate)
 
-            if overseas_count(team, new_xi) <= 4:
+            if is_valid_impact_swap(team, xi, old_player, candidate):
 
                 return (
                     old_player,
@@ -1211,8 +1218,12 @@ def apply_team_impact(team, xi, outgoing, incoming):
     if len(new_xi) != 11:
         raise ValueError("Impact substitution must retain 11 players.")
 
-    if overseas_count(team, new_xi) > 4:
-        raise ValueError("Maximum 4 overseas players allowed.")
+    if not is_valid_impact_swap(team, xi, outgoing, incoming):
+        raise ValueError(
+            "Invalid Impact Player substitution. If your starting XI has "
+            "4 overseas players, both outgoing and incoming players must "
+            "be Indian. Maximum 4 overseas players are allowed."
+        )
 
     return new_xi
 
@@ -2352,4 +2363,5 @@ if __name__ == "__main__":
         host="0.0.0.0",
         port=int(os.environ.get("PORT", "5000"))
     )
+
 

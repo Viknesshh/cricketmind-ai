@@ -12,17 +12,17 @@ ALIASES = {
 
 # Fixed XI order for CSK, MI and RCB; option/core pools for other teams.
 PROBABLE_XI = {
-    "CSK": ["Ruturaj Gaikwad", "Ayush Mhatre", "Sanju Samson", "Dewald Brevis", "Shivam Dube", "Nitish Rana", "Jamie Overton", "Rahul Chahar", "Noor Ahmad", "Avesh Khan", "Tushar Deshpande"],
-    "MI": ["Rohit Sharma", "Ryan Rickelton", "Will Jacks", "Suryakumar Yadav", "Tilak Varma", "Naman Dhir", "Mitchell Santner", "Shardul Thakur", "Jasprit Bumrah", "Arshdeep Singh", "Matheesha Pathirana"],
+    "CSK": ["Ruturaj Gaikwad", "Sanju Samson", "Ayush Mhatre", "Dewald Brevis", "Shivam Dube", "Nitish Rana", "Jamie Overton", "Rahul Chahar", "Noor Ahmad", "Avesh Khan", "Tushar Deshpande"],
+    "MI": ["Rohit Sharma", "Ryan Rickelton",  "Suryakumar Yadav", "Tilak Varma", "Naman Dhir","Will Jacks", "Mitchell Santner", "Shardul Thakur", "Jasprit Bumrah", "Arshdeep Singh", "Matheesha Pathirana"],
     "RCB": ["Virat Kohli", "Phil Salt", "Devdutt Padikkal", "Rajat Patidar", "Tim David","Jitesh Sharma","Romario Shepherd", "Krunal Pandya",   "Rasikh Salam Dar", "Bhuvneshwar Kumar", "Josh Hazlewood"],
     # KKR has five marked overseas options. Dan Lawrence is left out to respect IPL's four-overseas limit.
-    "KKR": ["Finn Allen","Ben Stokes", "Angkrish Raghuvanshi", "Cameron Green","Nehal Wadhera","Rinku Singh", "Sunil Narine", "Harshit Rana", "Varun c", "Vaibhav Arora", "Kartik Tyagi", ],
-    "SRH": ["Abhishek Sharma","Shai hope", "Ishan Kishan", "Heinrich Klaasen", "NKR", "Eshan Malinga",  "Pat Cummins", "B Yeswanth", "T Natarajan",  "Harsh Dubey", "Nathan Ellis"],
-    "RR": ["Vaibhav Sooryavanshi", "Yashasvi Jaiswal", "Dhruv Jurel", "Riyan Parag", "Ravindra Jadeja","Donovan Ferreira", "Jofra Archer",  "Nahid Rana", "Sandeep Sharma", "Yash Raj Punja", "Brijesh Sharma", "Ravi Bishnoi"],
-    "DC": ["KL Rahul", "Rishabh Pant", "Sameer Rizvi","Tristan Stubbs","Axar Patel",  "David Miller","Ashutosh Sharma","Vipraj Nigam","Auqib Nabi", "Sonny Baker",  "Jaydev Unadkat",  "Mukesh Kumar", ],
-    "PBKS": ["Priyansh Arya", "Prabhsimran Singh", "Cooper Connolly","Shreyas Iyer","Hardik Pandya", "Shashank Singh", "Marcus Stoinis","Yuzvendra Chahal",  "Trent Boult", "Yash Thakur", "Gurnoor Brar", "Akash Deep"],
-    "GT": ["Shubman Gill", "Sai Sudharsan", "Jos Buttler","Kumar Kushagra","Suryansh Shedge" ,"Washington Sundar","Jason Holder", "Rahul Tewatia", "Rashid Khan","Kagiso Rabada",  "Sai Kishore", "Mohammad Siraj", "Harshal Patel"],
-    "LSG": ["Siddharth Joon", "Aiden Markram", "Nicholas Pooran","Josh Inglis", "Uday Saharan", "Sam Curran","Shahbaz Ahmed", "Deepak Chahar", "Kuldeep Yadav",  "Prince Yadav", "Mayank Yadav", "Digvesh Rathi", "Mohsin Khan"],
+    "KKR": ["Finn Allen","Ben Stokes", "Angkrish Raghuvanshi", "Cameron Green","Nehal Wadhera","Rinku Singh","Ramandeep Singh","Sunil Narine", "Harshit Rana", "Kartik Tyagi", "Vaibhav Arora",  ],
+    "SRH": ["Abhishek Sharma","Shai hope", "Ishan Kishan", "Heinrich Klaasen", "Nitish Reddy", "Aniket Verma",  "Salil Arora", "Pat Cummins", "T Natarajan",  "Bailapudi Yeswanth", "Nathan Ellis"],
+    "RR": ["Vaibhav Sooryavanshi", "Yashasvi Jaiswal", "Dhruv Jurel", "Riyan Parag", "James Coles","Donovan Ferreira", "Ravindra Jadeja",  "Jofra Archer", "Sandeep Sharma", "Yash Raj Punja", "Nandre Burger"],
+    "DC": ["KL Rahul", "Rishabh Pant", "Sameer Rizvi","Tristan Stubbs","Axar Patel",  "David Miller","Ashutosh Sharma","Vipraj Nigam","Auqib Nabi", "Sonny Baker",  "Lungi Ngidi"  ],
+    "PBKS": ["Priyansh Arya", "Prabhsimran Singh", "Cooper Connolly","Shreyas Iyer","Hardik Pandya", "Shashank Singh", "Marcus Stoinis","Yuzvendra Chahal",  "Trent Boult", "Vyshak Vijayakumar", "Gurnoor Brar" ],
+    "GT": ["Shubman Gill", "Sai Sudharsan", "Jos Buttler","Kumar Kushagra","Washington Sundar" ,"Suryansh Shedge", "Rahul Tewatia","Jason Holder" ,"Rashid Khan","Kagiso Rabada",   "Mohammad Siraj" ],
+    "LSG": ["Siddharth Joon", "Aiden Markram", "Nicholas Pooran","Josh Inglis","Ayush Badoni", "Uday Saharan", "Sam Curran", "Deepak Chahar",  "Prince Yadav", "Mayank Yadav", "Digvesh Rathi" ],
 }
 
 
@@ -151,4 +151,5 @@ if __name__ == "__main__":
         keeper = next(n for n in xi if _is_keeper(_player(team, n)))
         print(f"{team}: {len(xi)} players | {overseas} overseas | WK: {keeper}")
         print("  " + ", ".join(xi))
+
 
