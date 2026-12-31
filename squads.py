@@ -7,320 +7,318 @@ SQUADS = {
 
     "CSK": [
         ("Ruturaj Gaikwad", "Indian", "Opener"),
-        ("Ayush Mhatre", "Indian", "Opener"),
-        ("Dewald Brevis", "Overseas", "Batter"),
-        ("Sarfaraz Khan", "Indian", "Batter"),
-        ("Nitish Rana", "Indian", "Batter"),
-        ("Prashant Veer", "Indian", "Spin All-rounder"),
-        ("Daksh Kamra", "Indian", "Batter"),
         ("Sanju Samson", "Indian", "Wicketkeeper-Batsman"),
-        ("Kartik Sharma", "Indian", "Wicketkeeper-Batsman"),
-        ("Urvil Patel", "Indian", "Wicketkeeper-Batsman"),
         ("Shivam Dube", "Indian", "Fast All-rounder"),
-        ("Jamie Overton", "Overseas", "Fast All-rounder"),
-        ("Jack Edwards", "Overseas", "Fast All-rounder"),
-        ("Ramakrishna Ghosh", "Indian", "Fast All-rounder"),
-        ("Samant Jakhar", "Indian", "Fast All-rounder"),
+        ("Kartik Sharma", "Indian", "Wicketkeeper-Batsman"),
+        ("Dewald Brevis", "Overseas", "Batter"),
         ("Noor Ahmad", "Overseas", "Spin Bowler"),
+        ("Nitish Rana", "Indian", "Batter"),
+        ("Jamie Overton", "Overseas", "Fast All-rounder"),
+        ("Sarfaraz Khan", "Indian", "Batter"),
         ("Rahul Chahar", "Indian", "Spin Bowler"),
-        ("Anshul Kamboj", "Indian", "Fast Bowler"),
-        ("Gurjapneet Singh", "Indian", "Fast Bowler"),
         ("Akeal Hosein", "Overseas", "Spin Bowler"),
-        ("Mukesh Choudhary", "Indian", "Fast Bowler"),
-        ("Shreyas Gopal", "Indian", "Spin All-rounder"),
-        ("Nathan Smith", "Overseas", "Fast All-rounder"),
-        ("Avesh Khan", "Indian", "Fast Bowler"),
+        ("Urvil Patel", "Indian", "Wicketkeeper-Batsman"),
+        ("Prashant Veer", "Indian", "Spin All-rounder"),
+        ("Anshul Kamboj", "Indian", "Fast Bowler"),
         ("Tushar Deshpande", "Indian", "Fast Bowler"),
-    ],
-
-    "DC": [
-        ("KL Rahul", "Indian", "Wicketkeeper-Batsman"),
-        ("Rishabh Pant", "Indian", "Wicketkeeper-Batsman"),
-        ("Prithvi Shaw", "Indian", "Opener"),
-        ("Ashutosh Sharma", "Indian", "Batter"),
-        ("Sameer Rizvi", "Indian", "Batter"),
-        ("David Miller", "Overseas", "Batter"),
-        ("Tristan Stubbs", "Overseas", "Wicketkeeper-Batsman"),
-        ("Ashwin Hebbar", "Indian", "Batter"),
-        ("Sahil Parakh", "Indian", "Batter"),
-        ("Axar Patel", "Indian", "Spin All-rounder"),
-        ("Paul Walter", "Overseas", "Fast All-rounder"),
-        ("Madhav Tiwari", "Indian", "Fast All-rounder"),
-        ("Vipraj Nigam", "Indian", "Spin All-rounder"),
-        ("Tripurana Vijay", "Indian", "Batter"),
-        ("Sukhdeep Singh Bajwa", "Indian", "Fast All-rounder"),
-        ("Aryaman Singh", "Indian", "Batter"),
-        ("Mukesh Kumar", "Indian", "Fast Bowler"),
-        ("Kyle Jamieson", "Overseas", "Fast Bowler"),
-        ("Lungisani Ngidi", "Overseas", "Fast Bowler"),
-        ("Jaydev Unadkat", "Indian", "Fast Bowler"),
-        ("Sonny Baker", "Overseas", "Fast Bowler"),
-        ("Mahli Beardman", "Overseas", "Fast Bowler"),
-        ("Auqib Dar", "Indian", "Fast Bowler"),
-        ("Zeeshan Ansari", "Indian", "Spin Bowler"),
-        ("Vivek Shelar", "Indian", "Spin Bowler"),
-    ],
-
-    "GT": [
-        ("Shubman Gill", "Indian", "Opener"),
-        ("Sai Sudharsan", "Indian", "Opener"),
-        ("Jos Buttler", "Overseas", "Wicketkeeper-Batsman"),
-        ("Tom Banton", "Overseas", "Wicketkeeper-Batsman"),
-        ("Anuj Rawat", "Indian", "Wicketkeeper-Batsman"),
-        ("Kumar Kushagra", "Indian", "Wicketkeeper-Batsman"),
-        ("Glenn Phillips", "Overseas", "Batter"),
-        ("Yash Rathod", "Indian", "Batter"),
-        ("Suryansh Shedge", "Indian", "Fast All-rounder"),
-        ("Rahul Tewatia", "Indian", "Spin All-rounder"),
-        ("Washington Sundar", "Indian", "Spin All-rounder"),
-        ("Jason Holder", "Overseas", "Fast All-rounder"),
-        ("Harshal Patel", "Indian", "Fast Bowler"),
-        ("Rashid Khan", "Overseas", "Spin Bowler"),
-        ("Jayant Yadav", "Indian", "Spin Bowler"),
-        ("Manav Suthar", "Indian", "Spin Bowler"),
-        ("R Sai Kishore", "Indian", "Spin Bowler"),
-        ("Mohammad Siraj", "Indian", "Fast Bowler"),
-        ("Kagiso Rabada", "Overseas", "Fast Bowler"),
-        ("Prasidh Krishna", "Indian", "Fast Bowler"),
-        ("Anrich Nortje", "Overseas", "Fast Bowler"),
-        ("Ashok Sharma", "Indian", "Fast Bowler"),
-        ("Mohd Arshad Khan", "Indian", "Fast All-rounder"),
-        ("Gurnoor Singh Brar", "Indian", "Fast Bowler"),
-        ("Md Kounain Quraishi", "Indian", "Spin All-rounder"),
-    ],
-
-    "KKR": [
-        ("Finn Allen", "Overseas", "Wicketkeeper-Batsman"),
-        ("Tim Seifert", "Overseas", "Wicketkeeper-Batsman"),
-        ("Angkrish Raghuvanshi", "Indian", "Wicketkeeper-Batsman"),
-        ("Rinku Singh", "Indian", "Batter"),
-        ("Manish Pandey", "Indian", "Batter"),
-        ("Nehal Wadhera", "Indian", "Batter"),
-        ("Rahul Tripathi", "Indian", "Batter"),
-        ("Dan Lawrence", "Overseas", "Batter"),
-        ("Sarthak Ranjan", "Indian", "Batter"),
-        ("Cameron Green", "Overseas", "Fast All-rounder"),
-        ("Ben Stokes", "Overseas", "Fast All-rounder"),
-        ("Sunil Narine", "Overseas", "Spin All-rounder"),
-        ("Anukul Roy", "Indian", "Spin All-rounder"),
-        ("Ramandeep Singh", "Indian", "Fast All-rounder"),
-        ("Sairaj Patil", "Indian", "Fast All-rounder"),
-        ("Rovman Powell", "Overseas", "Batter"),
-        ("Harshit Rana", "Indian", "Fast Bowler"),
-        ("Vaibhav Arora", "Indian", "Fast Bowler"),
-        ("Kartik Tyagi", "Indian", "Fast Bowler"),
-        ("Yudhvir Singh Charak", "Indian", "Fast Bowler"),
-        ("Shamar Joseph", "Overseas", "Fast Bowler"),
-        ("Saurabh Dubey", "Indian", "Fast Bowler"),
-        ("Onkar Tarmale", "Indian", "Fast Bowler"),
-        ("Varun Chakravarthy", "Indian", "Spin Bowler"),
-        ("Prashant Solanki", "Indian", "Spin Bowler"),
-    ],
-
-    "LSG": [
-        ("Aiden Markram", "Overseas", "Batter"),
-        ("Mitchell Marsh", "Overseas", "Fast All-rounder"),
-        ("Uday Saharan", "Indian", "Batter"),
-        ("Ayush Badoni", "Indian", "Batter"),
-        ("Abdul Samad", "Indian", "Batter"),
-        ("Akshat Raghuwanshi", "Indian", "Batter"),
-        ("Arshin Kulkarni", "Indian", "Fast All-rounder"),
-        ("Siddharth Joon", "Indian", "Wicketkeeper-Batsman"),
-        ("Nicholas Pooran", "Overseas", "Wicketkeeper-Batsman"),
-        ("Josh Inglis", "Overseas", "Wicketkeeper-Batsman"),
-        ("Mukul Choudhary", "Indian", "Wicketkeeper-Batsman"),
-        ("Rohan Rana", "Indian", "Batter"),
-        ("Shahbaz Ahmed", "Indian", "Spin All-rounder"),
-        ("Sam Curran", "Overseas", "Fast All-rounder"),
-        ("Deepak Chahar", "Indian", "Fast Bowler"),
-        ("Spencer Johnson", "Overseas", "Fast Bowler"),
-        ("Dushmantha Chameera", "Overseas", "Fast Bowler"),
-        ("Mayank Yadav", "Indian", "Fast Bowler"),
-        ("Mohsin Khan", "Indian", "Fast Bowler"),
-        ("Akash Singh", "Indian", "Fast Bowler"),
-        ("Prince Yadav", "Indian", "Fast Bowler"),
-        ("Raj Limbani", "Indian", "Fast Bowler"),
-        ("Kuldeep Yadav", "Indian", "Spin Bowler"),
-        ("Digvesh Rathi", "Indian", "Spin Bowler"),
-        ("Emanjot Singh Chahal", "Indian", "Spin Bowler"),
-        ("Arjun Tendulkar", "Indian", "Fast All-rounder"),
+        ("Avesh Khan", "Indian", "Fast Bowler"),
+        ("Jack Edwards", "Overseas", "Fast All-rounder"),
+        ("Gurjapneet Singh", "Indian", "Fast Bowler"),
+        ("Nathan Smith", "Overseas", "Fast All-rounder"),
+        ("Mukesh Choudhary", "Indian", "Fast Bowler"),
+        ("Ramakrishna Ghosh", "Indian", "Fast All-rounder"),
+        ("Shreyas Gopal", "Indian", "Spin All-rounder"),
+        ("Daksh Kamra", "Indian", "Batter"),
+        ("Ayush Mhatre", "Indian", "Opener"),
+        ("Samant Jakhar", "Indian", "Fast All-rounder"),
     ],
 
     "MI": [
         ("Rohit Sharma", "Indian", "Opener"),
+        ("Jasprit Bumrah", "Indian", "Fast Bowler"),
         ("Suryakumar Yadav", "Indian", "Batter"),
         ("Tilak Varma", "Indian", "Batter"),
-        ("Quinton de Kock", "Overseas", "Wicketkeeper-Batsman"),
-        ("Ryan Rickelton", "Overseas", "Wicketkeeper-Batsman"),
         ("Naman Dhir", "Indian", "Batter"),
-        ("Sherfane Rutherford", "Overseas", "Batter"),
-        ("Will Jacks", "Overseas", "Fast All-rounder"),
-        ("Raj Angad Bawa", "Indian", "Fast All-rounder"),
-        ("Shardul Thakur", "Indian", "Fast All-rounder"),
-        ("Mitchell Santner", "Overseas", "Spin All-rounder"),
-        ("Jasprit Bumrah", "Indian", "Fast Bowler"),
+        ("Quinton de Kock", "Overseas", "Wicketkeeper-Batsman"),
         ("Arshdeep Singh", "Indian", "Fast Bowler"),
-        ("Matheesha Pathirana", "Overseas", "Fast Bowler"),
+        ("Will Jacks", "Overseas", "Fast All-rounder"),
+        ("Ryan Rickelton", "Overseas", "Wicketkeeper-Batsman"),
+        ("Sherfane Rutherford", "Overseas", "Batter"),
+        ("Mitchell Santner", "Overseas", "Spin All-rounder"),
+        ("Shardul Thakur", "Indian", "Fast All-rounder"),
         ("Corbin Bosch", "Overseas", "Fast All-rounder"),
-        ("Ashwani Kumar", "Indian", "Fast Bowler"),
-        ("Jhathavedh Subramanyan", "Indian", "Spin Bowler"),
-        ("Raghu Sharma", "Indian", "Spin Bowler"),
-        ("Rahul Kumar", "Indian", "Fast Bowler"),
-        ("Divyansh Joshi", "Indian", "Fast Bowler"),
+        ("Matheesha Pathirana", "Overseas", "Fast Bowler"),
+        ("Raj Angad Bawa", "Indian", "Fast All-rounder"),
         ("Krish Bhagat", "Indian", "Fast All-rounder"),
+        ("Divyansh Joshi", "Indian", "Fast Bowler"),
+        ("Ashwani Kumar", "Indian", "Fast Bowler"),
+        ("Rahul Kumar", "Indian", "Fast Bowler"),
         ("SDNV Prasad", "Indian", "Batter"),
-        ("Kartik Yadav", "Indian", "Fast Bowler"),
+        ("Raghu Sharma", "Indian", "Spin Bowler"),
         ("Navpreet Singh", "Indian", "Fast Bowler"),
+        ("Jhathavedh Subramanyan", "Indian", "Spin Bowler"),
+        ("Kartik Yadav", "Indian", "Fast Bowler"),
+    ],
+
+    "RCB": [
+        ("Rajat Patidar", "Indian", "Batter"),
+        ("Virat Kohli", "Indian", "Opener"),
+        ("Josh Hazlewood", "Overseas", "Fast Bowler"),
+        ("Bhuvneshwar Kumar", "Indian", "Fast Bowler"),
+        ("Devdutt Padikkal", "Indian", "Batter"),
+        ("Jitesh Sharma", "Indian", "Wicketkeeper-Batsman"),
+        ("Krunal Pandya", "Indian", "Spin All-rounder"),
+        ("Venkatesh Iyer", "Indian", "Fast All-rounder"),
+        ("Tim David", "Overseas", "Batter"),
+        ("Phil Salt", "Overseas", "Wicketkeeper-Batsman"),
+        ("Rasikh Salam Dar", "Indian", "Fast Bowler"),
+        ("Romario Shepherd", "Overseas", "Fast All-rounder"),
+        ("Jacob Duffy", "Overseas", "Fast Bowler"),
+        ("Tom Curran", "Overseas", "Fast All-rounder"),
+        ("Jordan Cox", "Overseas", "Wicketkeeper-Batsman"),
+        ("Shahrukh Khan", "Indian", "Batter"),
+        ("Kanishk Chouhan", "Indian", "Spin All-rounder"),
+        ("Nuwan Thushara", "Overseas", "Fast Bowler"),
+        ("Suyash Sharma", "Indian", "Spin Bowler"),
+        ("Vicky Ostwal", "Indian", "Spin Bowler"),
+        ("Yash Dayal", "Indian", "Fast Bowler"),
+        ("Abhinandan Singh", "Indian", "Fast Bowler"),
+        ("Manvanth Kumar", "Indian", "Fast All-rounder"),
+        ("Pratyush Kumar", "Indian", "Batter"),
+        ("Badal Rawat", "Indian", "Batter"),
+    ],
+
+    "KKR": [
+        ("Ben Stokes", "Overseas", "Fast All-rounder"),
+        ("Rinku Singh", "Indian", "Batter"),
+        ("Cameron Green", "Overseas", "Fast All-rounder"),
+        ("Varun Chakravarthy", "Indian", "Spin Bowler"),
+        ("Sunil Narine", "Overseas", "Spin All-rounder"),
+        ("Manish Pandey", "Indian", "Batter"),
+        ("Harshit Rana", "Indian", "Fast Bowler"),
+        ("Angkrish Raghuvanshi", "Indian", "Batter"),
+        ("Finn Allen", "Overseas", "Wicketkeeper-Batsman"),
+        ("Rovman Powell", "Overseas", "Batter"),
+        ("Tim Seifert", "Overseas", "Wicketkeeper-Batsman"),
+        ("Dan Lawrence", "Overseas", "Batter"),
+        ("Nehal Wadhera", "Indian", "Batter"),
+        ("Ramandeep Singh", "Indian", "Fast All-rounder"),
+        ("Vaibhav Arora", "Indian", "Fast Bowler"),
+        ("Shamar Joseph", "Overseas", "Fast Bowler"),
+        ("Rahul Tripathi", "Indian", "Batter"),
+        ("Anukul Roy", "Indian", "Spin All-rounder"),
+        ("Saurabh Dubey", "Indian", "Fast Bowler"),
+        ("Sairaj Patil", "Indian", "Fast All-rounder"),
+        ("Sarthak Ranjan", "Indian", "Batter"),
+        ("Yudhvir Singh Charak", "Indian", "Fast Bowler"),
+        ("Prashant Solanki", "Indian", "Spin Bowler"),
+        ("Onkar Tarmale", "Indian", "Fast Bowler"),
+        ("Kartik Tyagi", "Indian", "Fast Bowler"),
+    ],
+
+    "SRH": [
+        ("Pat Cummins", "Overseas", "Fast All-rounder"),
+        ("Ishan Kishan", "Indian", "Wicketkeeper-Batsman"),
+        ("Abhishek Sharma", "Indian", "Opener"),
+        ("Nitish Kumar Reddy", "Indian", "Fast All-rounder"),
+        ("Heinrich Klaasen", "Overseas", "Wicketkeeper-Batsman"),
+        ("Shai Hope", "Overseas", "Wicketkeeper-Batsman"),
+        ("Shimron Hetmyer", "Overseas", "Batter"),
+        ("Rachin Ravindra", "Overseas", "Spin All-rounder"),
+        ("Khaleel Ahmed", "Indian", "Fast Bowler"),
+        ("Eshan Malinga", "Overseas", "Fast Bowler"),
+        ("Harsh Dubey", "Indian", "Spin All-rounder"),
+        ("Abishek Porel", "Indian", "Wicketkeeper-Batsman"),
+        ("Bailapudi Yeswanth", "Indian", "Batter"),
+        ("Thangarasu Natarajan", "Indian", "Fast Bowler"),
+        ("Ravi Singh", "Indian", "Batter"),
+        ("Nathan Ellis", "Overseas", "Fast Bowler"),
+        ("Salil Arora", "Indian", "Wicketkeeper-Batsman"),
+        ("Brydon Carse", "Overseas", "Fast All-rounder"),
+        ("Krains Fuletra", "Indian", "Spin All-rounder"),
+        ("Praful Hinge", "Indian", "Fast Bowler"),
+        ("Sakib Hussain", "Indian", "Fast Bowler"),
+        ("Shivang Kumar", "Indian", "Fast Bowler"),
+        ("Abhilash Shetty", "Indian", "Fast Bowler"),
+        ("Ravichandran Smaran", "Indian", "Batter"),
+        ("Aniket Verma", "Indian", "Batter"),
+    ],
+
+    "RR": [
+        ("Riyan Parag", "Indian", "Batter"),
+        ("Yashasvi Jaiswal", "Indian", "Opener"),
+        ("Ravindra Jadeja", "Indian", "Spin All-rounder"),
+        ("Vaibhav Sooryavanshi", "Indian", "Opener"),
+        ("Dhruv Jurel", "Indian", "Wicketkeeper-Batsman"),
+        ("Mohammad Shami", "Indian", "Fast Bowler"),
+        ("Ravi Bishnoi", "Indian", "Spin Bowler"),
+        ("Nahid Rana", "Overseas", "Fast Bowler"),
+        ("Jofra Archer", "Overseas", "Fast Bowler"),
+        ("James Coles", "Overseas", "Spin All-rounder"),
+        ("Sandeep Sharma", "Indian", "Fast Bowler"),
+        ("Nandre Burger", "Overseas", "Fast Bowler"),
+        ("Vikalp Tiwari", "Indian", "Batter"),
+        ("Dasun Shanaka", "Overseas", "Fast All-rounder"),
+        ("Donovan Ferreira", "Overseas", "Wicketkeeper-Batsman"),
+        ("Sushant Mishra", "Indian", "Fast Bowler"),
+        ("Shubham Dubey", "Indian", "Batter"),
+        ("Manimaran Siddharth", "Indian", "Spin Bowler"),
+        ("JJ Basson", "Overseas", "Fast Bowler"),
+        ("Kodimela Himateja", "Indian", "Batter"),
+        ("Pukhraj Mann", "Indian", "Batter"),
+        ("Lhuan-dre Pretorius", "Overseas", "Wicketkeeper-Batsman"),
+        ("Yash Punja", "Indian", "Fast Bowler"),
+        ("Aman Rao", "Indian", "Batter"),
+        ("Brijesh Sharma", "Indian", "Wicketkeeper-Batsman"),
+    ],
+
+    "DC": [
+        ("KL Rahul", "Indian", "Wicketkeeper-Batsman"),
+        ("Axar Patel", "Indian", "Spin All-rounder"),
+        ("Rishabh Pant", "Indian", "Wicketkeeper-Batsman"),
+        ("Tristan Stubbs", "Overseas", "Wicketkeeper-Batsman"),
+        ("David Miller", "Overseas", "Batter"),
+        ("Auqib Nabi", "Indian", "Fast Bowler"),
+        ("Mukesh Kumar", "Indian", "Fast Bowler"),
+        ("Sameer Rizvi", "Indian", "Batter"),
+        ("Prithvi Shaw", "Indian", "Opener"),
+        ("Vipraj Nigam", "Indian", "Spin All-rounder"),
+        ("Jaydev Unadkat", "Indian", "Fast Bowler"),
+        ("Paul Walter", "Overseas", "Fast All-rounder"),
+        ("Mahli Beardman", "Overseas", "Fast Bowler"),
+        ("Ashutosh Sharma", "Indian", "Batter"),
+        ("Kyle Jamieson", "Overseas", "Fast Bowler"),
+        ("Lungi Ngidi", "Overseas", "Fast Bowler"),
+        ("Sonny Baker", "Overseas", "Fast Bowler"),
+        ("Sukhdeep Singh Bajwa", "Indian", "Fast All-rounder"),
+        ("Zeeshan Ansari", "Indian", "Spin Bowler"),
+        ("Madhav Tiwari", "Indian", "Fast All-rounder"),
+        ("Ashwin Hebbar", "Indian", "Batter"),
+        ("Sahil Parakh", "Indian", "Batter"),
+        ("Vivek Shelar", "Indian", "Spin Bowler"),
+        ("Aryaman Singh Dhaliwal", "Indian", "Batter"),
+        ("Tripurana Vijay", "Indian", "Batter"),
     ],
 
     "PBKS": [
         ("Shreyas Iyer", "Indian", "Batter"),
-        ("Prabhsimran Singh", "Indian", "Wicketkeeper-Batsman"),
-        ("Vishnu Vinod", "Indian", "Wicketkeeper-Batsman"),
-        ("Priyansh Arya", "Indian", "Opener"),
-        ("Harnoor Pannu", "Indian", "Opener"),
-        ("Shashank Singh", "Indian", "Batter"),
-        ("Tejasvi Dahiya", "Indian", "Wicketkeeper-Batsman"),
-        ("Nikhil Chaudhary", "Indian", "Fast All-rounder"),
-        ("Musheer Khan", "Indian", "Spin All-rounder"),
+        ("Yuzvendra Chahal", "Indian", "Spin Bowler"),
         ("Hardik Pandya", "Indian", "Fast All-rounder"),
         ("Marcus Stoinis", "Overseas", "Fast All-rounder"),
-        ("Azmatullah Omarzai", "Overseas", "Fast All-rounder"),
-        ("Marco Jansen", "Overseas", "Fast All-rounder"),
-        ("Cooper Connolly", "Overseas", "Spin All-rounder"),
-        ("Harpreet Brar", "Indian", "Spin All-rounder"),
-        ("Aman Khan", "Indian", "Batter"),
-        ("Kartik Chadha", "Indian", "Spin Bowler"),
-        ("Yuzvendra Chahal", "Indian", "Spin Bowler"),
+        ("Gurnoor Brar", "Indian", "Fast Bowler"),
+        ("Prabhsimran Singh", "Indian", "Wicketkeeper-Batsman"),
+        ("Priyansh Arya", "Indian", "Opener"),
+        ("Shashank Singh", "Indian", "Batter"),
         ("Trent Boult", "Overseas", "Fast Bowler"),
-        ("Ben Dwarshuis", "Overseas", "Fast Bowler"),
-        ("Xavier Bartlett", "Overseas", "Fast Bowler"),
-        ("Vyshak Vijaykumar", "Indian", "Fast Bowler"),
-        ("Yash Thakur", "Indian", "Fast Bowler"),
+        ("Cooper Connolly", "Overseas", "Spin All-rounder"),
+        ("Azmatullah Omarzai", "Overseas", "Fast All-rounder"),
         ("Akash Deep", "Indian", "Fast Bowler"),
+        ("Musheer Khan", "Indian", "Spin All-rounder"),
+        ("Ben Dwarshuis", "Overseas", "Fast Bowler"),
+        ("Vijaykumar Vyshak", "Indian", "Fast Bowler"),
+        ("Yash Thakur", "Indian", "Fast Bowler"),
+        ("Harpreet Brar", "Indian", "Spin All-rounder"),
         ("Richard Gleeson", "Overseas", "Fast Bowler"),
-        ("Gurnoor Singh Brar", "Indian", "Fast Bowler"),
+        ("Nikhil Chaudhary", "Overseas", "Spin All-rounder"),
+        ("Vishnu Vinod", "Indian", "Wicketkeeper-Batsman"),
+        ("Xavier Bartlett", "Overseas", "Fast Bowler"),
+        ("Tejasvi Dahiya", "Indian", "Wicketkeeper-Batsman"),
+        ("Kartik Chadha", "Indian", "Spin Bowler"),
+        ("Aman Khan", "Indian", "Fast All-rounder"),
+        ("Harnoor Singh", "Indian", "Opener"),
     ],
 
-    "RR": [
-        ("Yashasvi Jaiswal", "Indian", "Opener"),
-        ("Vaibhav Sooryavanshi", "Indian", "Opener"),
-        ("Dhruv Jurel", "Indian", "Wicketkeeper-Batsman"),
-        ("Lhuan-dre Pretorius", "Overseas", "Wicketkeeper-Batsman"),
-        ("Donovan Ferreira", "Overseas", "Wicketkeeper-Batsman"),
-        ("Aman Rao Perala", "Indian", "Batter"),
-        ("Shubham Dubey", "Indian", "Batter"),
-        ("Riyan Parag", "Indian", "Spin All-rounder"),
-        ("Ravindra Jadeja", "Indian", "Spin All-rounder"),
-        ("Dasun Shanaka", "Overseas", "Fast All-rounder"),
-        ("James Coles", "Overseas", "Spin All-rounder"),
-        ("Pukhraj Mann", "Indian", "Batter"),
-        ("Kodimela Himateja", "Indian", "Batter"),
-        ("Jofra Archer", "Overseas", "Fast Bowler"),
-        ("Mohammed Shami", "Indian", "Fast Bowler"),
-        ("Nahid Rana", "Overseas", "Fast Bowler"),
-        ("Nandre Burger", "Overseas", "Fast Bowler"),
-        ("Sandeep Sharma", "Indian", "Fast Bowler"),
-        ("JJ Basson", "Overseas", "Fast Bowler"),
-        ("Brijesh Sharma", "Indian", "Fast Bowler"),
-        ("Sushant Mishra", "Indian", "Fast Bowler"),
-        ("Vikalp Tiwari", "Indian", "Fast Bowler"),
-        ("Yash Raj Punja", "Indian", "Fast Bowler"),
-        ("Ravi Bishnoi", "Indian", "Spin Bowler"),
-        ("Manimaran Siddharth", "Indian", "Spin Bowler"),
+    "GT": [
+        ("Shubman Gill", "Indian", "Opener"),
+        ("Rashid Khan", "Overseas", "Spin Bowler"),
+        ("Jos Buttler", "Overseas", "Wicketkeeper-Batsman"),
+        ("Sai Sudharsan", "Indian", "Opener"),
+        ("Mohammad Siraj", "Indian", "Fast Bowler"),
+        ("Kagiso Rabada", "Overseas", "Fast Bowler"),
+        ("Washington Sundar", "Indian", "Spin All-rounder"),
+        ("Prasidh Krishna", "Indian", "Fast Bowler"),
+        ("Jason Holder", "Overseas", "Fast All-rounder"),
+        ("Tom Banton", "Overseas", "Wicketkeeper-Batsman"),
+        ("R Sai Kishore", "Indian", "Spin Bowler"),
+        ("Glenn Phillips", "Overseas", "Batter"),
+        ("Suryansh Shedge", "Indian", "Fast All-rounder"),
+        ("Harshal Patel", "Indian", "Fast Bowler"),
+        ("Rahul Tewatia", "Indian", "Spin All-rounder"),
+        ("Anrich Nortje", "Overseas", "Fast Bowler"),
+        ("Mohd Arshad Khan", "Indian", "Fast All-rounder"),
+        ("Ashok Sharma", "Indian", "Fast Bowler"),
+        ("Jayant Yadav", "Indian", "Spin Bowler"),
+        ("Kumar Kushagra", "Indian", "Wicketkeeper-Batsman"),
+        ("Md Kounain Quraishi", "Indian", "Spin All-rounder"),
+        ("Yash Rathod", "Indian", "Batter"),
+        ("Anuj Rawat", "Indian", "Wicketkeeper-Batsman"),
+        ("Nishant Sindhu", "Indian", "Spin All-rounder"),
+        ("Manav Suthar", "Indian", "Spin Bowler"),
     ],
 
-    "RCB": [
-        ("Virat Kohli", "Indian", "Opener"),
-        ("Phil Salt", "Overseas", "Wicketkeeper-Batsman"),
-        ("Devdutt Padikkal", "Indian", "Opener"),
-        ("Rajat Patidar", "Indian", "Batter"),
-        ("Jitesh Sharma", "Indian", "Wicketkeeper-Batsman"),
-        ("Jordan Cox", "Overseas", "Wicketkeeper-Batsman"),
-        ("Tim David", "Overseas", "Batter"),
-        ("Shahrukh Khan", "Indian", "Batter"),
-        ("Venkatesh Iyer", "Indian", "Fast All-rounder"),
-        ("Krunal Pandya", "Indian", "Spin All-rounder"),
-        ("Romario Shepherd", "Overseas", "Fast All-rounder"),
-        ("Tom Curran", "Overseas", "Fast All-rounder"),
-        ("Manvanth Kumar L", "Indian", "Fast All-rounder"),
-        ("Josh Hazlewood", "Overseas", "Fast Bowler"),
-        ("Bhuvneshwar Kumar", "Indian", "Fast Bowler"),
-        ("Jacob Duffy", "Overseas", "Fast Bowler"),
-        ("Nuwan Thushara", "Overseas", "Fast Bowler"),
-        ("Yash Dayal", "Indian", "Fast Bowler"),
-        ("Rasikh Dar", "Indian", "Fast Bowler"),
-        ("Abhinandan Singh", "Indian", "Fast Bowler"),
-        ("Kanishk Chouhan", "Indian", "Fast All-rounder"),
-        ("Suyash Sharma", "Indian", "Spin Bowler"),
-        ("Vicky Ostwal", "Indian", "Spin Bowler"),
-        ("Badal Rawat", "Indian", "Batter"),
-        ("Pratyush Kumar", "Indian", "Batter"),
-    ],
-
-    "SRH": [
-        ("Abhishek Sharma", "Indian", "Opener"),
-        ("Rachin Ravindra", "Overseas", "Batter"),
-        ("Heinrich Klaasen", "Overseas", "Wicketkeeper-Batsman"),
-        ("Ishan Kishan", "Indian", "Wicketkeeper-Batsman"),
-        ("Shai Hope", "Overseas", "Wicketkeeper-Batsman"),
-        ("Abhishek Porel", "Indian", "Wicketkeeper-Batsman"),
-        ("Aniket Verma", "Indian", "Batter"),
-        ("Ravi Singh", "Indian", "Batter"),
-        ("Smaran Ravichandran", "Indian", "Batter"),
-        ("Nitish Kumar Reddy", "Indian", "Fast All-rounder"),
-        ("Rachin Ravindra", "Overseas", "Spin All-rounder"),
-        ("Shimron Hetmyer", "Overseas", "Batter"),
-        ("Harsh Dubey", "Indian", "Spin All-rounder"),
-        ("Pat Cummins", "Overseas", "Fast Bowler"),
-        ("Brydon Carse", "Overseas", "Fast All-rounder"),
-        ("Eshan Malinga", "Overseas", "Fast Bowler"),
-        ("Khaleel Ahmed", "Indian", "Fast Bowler"),
-        ("T Natarajan", "Indian", "Fast Bowler"),
-        ("Nathan Ellis", "Overseas", "Fast Bowler"),
-        ("Abhilash Shetty", "Indian", "Fast Bowler"),
-        ("Sakib Hussain", "Indian", "Fast Bowler"),
-        ("Praful Hinge", "Indian", "Fast Bowler"),
-        ("Bailapudi Yeswanth", "Indian", "Spin Bowler"),
-        ("Krains Fuletra", "Indian", "Spin Bowler"),
-        ("Shivang Kumar", "Indian", "Spin Bowler"),
+    "LSG": [
+        ("Aiden Markram", "Overseas", "Batter"),
+        ("Nicholas Pooran", "Overseas", "Wicketkeeper-Batsman"),
+        ("Kuldeep Yadav", "Indian", "Spin Bowler"),
+        ("Prince Yadav", "Indian", "Fast Bowler"),
+        ("Mayank Yadav", "Indian", "Fast Bowler"),
+        ("Shahbaz Ahmed", "Indian", "Spin All-rounder"),
+        ("Ayush Badoni", "Indian", "Batter"),
+        ("Deepak Chahar", "Indian", "Fast Bowler"),
+        ("Digvesh Rathi", "Indian", "Spin Bowler"),
+        ("Josh Inglis", "Overseas", "Wicketkeeper-Batsman"),
+        ("Sam Curran", "Overseas", "Fast All-rounder"),
+        ("Uday Saharan", "Indian", "Batter"),
+        ("Arjun Tendulkar", "Indian", "Fast All-rounder"),
+        ("Abdul Samad", "Indian", "Batter"),
+        ("Mohsin Khan", "Indian", "Fast Bowler"),
+        ("Mukul Choudhary", "Indian", "Wicketkeeper-Batsman"),
+        ("Akshat Raghuwanshi", "Indian", "Batter"),
+        ("Spencer Johnson", "Overseas", "Fast Bowler"),
+        ("Dushmantha Chameera", "Overseas", "Fast Bowler"),
+        ("Arshin Kulkarni", "Indian", "Fast All-rounder"),
+        ("Raj Limbani", "Indian", "Fast Bowler"),
+        ("Rohan Rana", "Indian", "Batter"),
+        ("Emanjot Singh Chahal", "Indian", "Spin Bowler"),
+        ("Akash Singh", "Indian", "Fast Bowler"),
+        ("Siddharth Joon", "Indian", "Wicketkeeper-Batsman"),
     ],
 }
 
 
 # ============================================================
-# IPL 2027 TEAM CAPTAINS
+# TEAM CAPTAINS
 # ============================================================
 
 CAPTAINS = {
     "CSK": "Ruturaj Gaikwad",
-    "DC": "KL Rahul",
-    "GT": "Shubman Gill",
-    "KKR": "Ben Stokes",
-    "LSG": "Nicholas Pooran",
     "MI": "Rohit Sharma",
-    "PBKS": "Shreyas Iyer",
-    "RR": "Riyan Parag",
     "RCB": "Rajat Patidar",
+    "KKR": "Ben Stokes",
     "SRH": "Pat Cummins",
+    "RR": "Riyan Parag",
+    "DC": "KL Rahul",
+    "PBKS": "Shreyas Iyer",
+    "GT": "Shubman Gill",
+    "LSG": "Nicholas Pooran",
 }
 
 
 # ============================================================
-# TEAM COLOURS
+# TEAM COLORS
 # ============================================================
 
 TEAM_COLORS = {
     "CSK": "#F6D21A",
-    "DC": "#17458F",
-    "GT": "#123B50",
-    "KKR": "#572B83",
-    "LSG": "#38A9DB",
     "MI": "#1746A2",
-    "PBKS": "#D71920",
-    "RR": "#E84393",
     "RCB": "#B30B25",
+    "KKR": "#572B83",
     "SRH": "#E65B25",
+    "RR": "#E84393",
+    "DC": "#17458F",
+    "PBKS": "#D71920",
+    "GT": "#123B50",
+    "LSG": "#38A9DB",
 }
 
 
@@ -328,35 +326,105 @@ TEAM_COLORS = {
 # HELPER FUNCTIONS
 # ============================================================
 
+def get_squad(team):
+    return SQUADS.get(team, [])
+
+
 def get_player_names(team):
     return [player[0] for player in SQUADS.get(team, [])]
 
 
-def get_player_nationality(team, player_name):
-    for player in SQUADS.get(team, []):
-        if player[0] == player_name:
-            return player[1]
-    return None
-
-
 def get_player_role(team, player_name):
-    for player in SQUADS.get(team, []):
-        if player[0] == player_name:
-            return player[2]
-    return None
+    for name, nationality, role in SQUADS.get(team, []):
+        if name == player_name:
+            return role
+
+    return "Batter"
 
 
-def get_team_captain(team):
-    return CAPTAINS.get(team)
+def get_player_nationality(team, player_name):
+    for name, nationality, role in SQUADS.get(team, []):
+        if name == player_name:
+            return nationality
+
+    return "Indian"
 
 
-def get_overseas_count(team):
+def is_overseas(team, player_name):
+    return get_player_nationality(team, player_name) == "Overseas"
+
+
+def is_wicketkeeper(team, player_name):
+    role = get_player_role(team, player_name).lower()
+    return "wicketkeeper" in role or "keeper" in role
+
+
+def is_bowler(team, player_name):
+    role = get_player_role(team, player_name).lower()
+    return "bowler" in role or "all-rounder" in role
+
+
+def is_spin_bowler(team, player_name):
+    role = get_player_role(team, player_name).lower()
+    return "spin" in role
+
+
+def is_fast_bowler(team, player_name):
+    role = get_player_role(team, player_name).lower()
+    return "fast" in role
+
+
+def get_captain(team):
+    return CAPTAINS.get(team, "")
+
+
+def get_team_color(team):
+    return TEAM_COLORS.get(team, "#111111")
+
+
+def count_overseas(team, playing_xi):
     return sum(
-        1 for player in SQUADS.get(team, [])
-        if player[1] == "Overseas"
+        1 for player in playing_xi
+        if is_overseas(team, player)
     )
 
 
-def get_team_squad_count(team):
-    return len(SQUADS.get(team, []))
+def has_wicketkeeper(team, playing_xi):
+    return any(
+        is_wicketkeeper(team, player)
+        for player in playing_xi
+    )
 
+
+def get_bowlers(team, playing_xi):
+    return [
+        player for player in playing_xi
+        if is_bowler(team, player)
+    ]
+
+
+def validate_playing_xi(team, playing_xi):
+    if team not in SQUADS:
+        return False, "Invalid team selected."
+
+    if len(playing_xi) != 11:
+        return False, "Select exactly 11 players."
+
+    if len(set(playing_xi)) != 11:
+        return False, "Duplicate players are not allowed."
+
+    squad_names = get_player_names(team)
+
+    if any(player not in squad_names for player in playing_xi):
+        return False, "Invalid player selected."
+
+    if count_overseas(team, playing_xi) > 4:
+        return False, "Maximum 4 overseas players allowed."
+
+    if not has_wicketkeeper(team, playing_xi):
+        return False, "Select at least one wicketkeeper."
+
+    if len(get_bowlers(team, playing_xi)) < 5:
+        return False, "Select at least 5 bowling options."
+
+    return True, "Valid Playing XI"
